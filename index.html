@@ -12,11 +12,11 @@
 
     <!-- Critical Preloads for First Load Speed -->
     <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
-    <link rel="stylesheet" href="all.min.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style">
     <link rel="preload" href="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js" as="script">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- Cropper.js Styles integrated into style.css for better performance -->
 
     
@@ -1997,10 +1997,10 @@
     </nav>
 
     <!-- Deferred SDK Loads -->
-    <script src="firebase-app.js"></script>
-    <script src="firebase-auth.js"></script>
-    <script src="firebase-database.js"></script>
-    <script src="firebase-storage.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js" defer=""></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js" defer=""></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js" defer=""></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js" defer=""></script>
     <script src="cropper.min.js" defer=""></script>
 
     
@@ -2262,7 +2262,7 @@
 
 
 
-<script src="cropper.js"></script>
+
 
 <script>
   if ('serviceWorker' in navigator) {

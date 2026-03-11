@@ -1,16 +1,6 @@
 
 const CACHE_NAME = 'offline-cache-v1';
-const urlsToCache = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./cropper.js",
-  "./firebase-app.js",
-  "./firebase-auth.js",
-  "./firebase-database.js",
-  "./firebase-storage.js",
-  "./all.min.css"
-];
+const urlsToCache = ["./","./index.html","./style.css","./script.js"];
 
 self.addEventListener('install', event => {
   event.waitUntil(

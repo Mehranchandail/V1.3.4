@@ -1,0 +1,9 @@
+{
+  "name": "CamCash",
+  "short_name": "CamCash",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#6a0dad",
+  "gcm_sender_id": "482941778795"
+}
