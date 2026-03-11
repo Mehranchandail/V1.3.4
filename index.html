@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="max-age=31536000">
+    <title>CamCash v1.3.4 Pro</title>
+    <!-- Optimized Asset Preloading -->
+    <link rel="preconnect" href="https://www.gstatic.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <link rel="dns-prefetch" href="https://api.ipify.org">
+
+    <!-- Critical Preloads for First Load Speed -->
+    <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
+    <link rel="stylesheet" href="all.min.css">
+    <link rel="preload" href="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js" as="script">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="all.min.css">
+    <!-- Cropper.js Styles integrated into style.css for better performance -->
+
+    
+<link rel="stylesheet" href="style.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- New Games Intro Popup Modal -->
+    <div id="new-games-popup" class="fixed inset-0 z-[9999999] bg-black/80 hidden flex-col items-center justify-center p-6 backdrop-blur-md transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-8 shadow-2xl relative text-center flex flex-col items-center" id="new-games-box">
+            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-400 to-red-500 text-white flex items-center justify-center text-5xl mb-6 shadow-[0_10px_30px_rgba(249,115,22,0.4)] animate-bounce">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h3 class="text-2xl font-black text-gray-800 mb-2 tracking-tight">Live Games Active! 🎮</h3>
+            <p class="text-[11px] font-bold text-gray-500 mb-8 leading-relaxed uppercase tracking-wider">
+                Challenge friends to Bingo, Rock Paper Scissors, and Tic-Tac-Toe directly in chat. Ready to win?
+            </p>
+            <button onclick="closeNewGamesPopup()" class="w-full bg-orange-500 text-white py-4 rounded-2xl font-black shadow-[0_10px_20px_rgba(249,115,22,0.3)] active:scale-95 transition tracking-[2px] uppercase text-sm">Let's Play!</button>
+        </div>
+    </div>
+
+    <!-- Feature Intro Popup Modal -->
+    <div id="feature-intro-modal" class="fixed inset-0 z-[999999] bg-black/80 hidden flex-col items-center justify-center p-6 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl transform scale-95 transition-transform duration-300 relative text-center flex flex-col items-center" id="feature-intro-box">
+            <div id="feature-intro-icon-bg" class="w-20 h-20 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-4xl mb-4 shadow-inner">
+                <i id="feature-intro-icon" class="fas fa-info-circle"></i>
+            </div>
+            <h3 id="feature-intro-title" class="text-2xl font-black text-gray-800 mb-2">Feature Name</h3>
+            <p id="feature-intro-desc" class="text-sm font-bold text-gray-500 mb-6 leading-relaxed">Description goes here.</p>
+            <button onclick="closeFeaturePopup()" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition tracking-widest uppercase">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Custom Awesome Alert Modal -->
+    <div id="custom-alert-modal" class="fixed inset-0 z-[9999999] bg-black/60 backdrop-blur-md hidden flex-col items-center justify-center p-6 transition-opacity duration-300 opacity-0 pointer-events-auto">
+        <div class="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl transform scale-95 transition-transform duration-300 relative" id="custom-alert-box">
+            <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg border-4 border-gray-100">
+                <i class="fas fa-exclamation-triangle text-3xl text-red-500 animate-pulse"></i>
+            </div>
+            <h3 class="text-xl font-black text-center text-gray-800 mt-10 mb-2">Attention Needed</h3>
+            <p id="custom-alert-msg" class="text-sm font-bold text-gray-500 text-center mb-6 leading-relaxed"></p>
+            <button onclick="closeCustomAlert()" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition">
+                I Understand
+            </button>
+        </div>
+    </div>
+
+    <!-- Secret Stats Modal -->
+    <div id="secret-stats-modal" class="fixed inset-0 z-[9000] bg-black/80 hidden flex-col items-center justify-center p-6 backdrop-blur-sm">
+        <div class="bg-gray-900 border border-gray-700 w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative text-white transition-transform transform scale-100">
+            <i class="fas fa-times absolute top-4 right-4 text-gray-400 cursor-pointer text-xl p-2 active:scale-90" onclick="closeSecretStats()"></i>
+            <h3 class="text-xl font-black text-purple-400 mb-1"><i class="fas fa-user-secret"></i> Secret Stats</h3>
+            <p class="text-xs text-gray-400 mb-5 font-bold">See who secretly checked your profile...</p>
+            <div id="secret-stats-list" class="max-h-60 overflow-y-auto space-y-3 pr-1">
+                <!-- Dynamically Populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Global App Loader -->
+    <div id="appLoader">
+        <div class="radar-spinner !border-gray-200 !border-t-[var(--theme-dark-blue)] snappy-loader"></div>
+        <p id="app-loader-text" class="mt-4 font-black text-[var(--theme-dark-blue)] tracking-widest uppercase">Loading CamCash...</p>
+    </div>
+
+    <!-- Ban / Suspension Screen -->
+    <div id="ban-screen">
+        <i class="fas fa-ban"></i>
+        <h2>Account Suspended</h2>
+        <p>Your account has been flagged for violating our Anti-Fraud or Community Guidelines. Access is permanently restricted.</p>
+        <button onclick="window.location.href='mailto:Camcash.customer@gmail.com?subject=Ban Appeal Request&amp;body=My Account ID: ' + (typeof myId !== 'undefined' &amp;&amp; myId ? myId : 'Unknown') + ' has been banned. Please review.'">Submit Request</button>
+    </div>
+
+    <!-- No Internet Overlay (Non-blocking banner style view) -->
+    <div id="no-internet-screen" class="fixed inset-0 bg-white/95 backdrop-blur z-[99999999] flex flex-col items-center justify-center p-6 text-center hidden transition-opacity duration-300">
+        <div class="w-24 h-24 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-5xl mb-6 shadow-sm animate-pulse">
+            <i class="fas fa-wifi"></i>
+        </div>
+        <h1 class="text-3xl font-black text-gray-800 mb-2">You're Offline</h1>
+        <p class="text-sm text-red-500 font-bold mb-8 px-4 bg-red-50 py-2 rounded-xl border border-red-100">
+            <i class="fas fa-exclamation-triangle mr-1"></i> No internet connection detected. Please check your network to continue using CamCash.
+        </p>
+        <div class="flex flex-col gap-3 w-full max-w-[250px]">
+            <button onclick="checkInternetConnection()" class="w-full bg-red-500 text-white py-4 rounded-full font-black shadow-lg hover:scale-105 transition-transform active:scale-95 uppercase tracking-widest text-sm">
+                Try Again
+            </button>
+        </div>
+    </div>
+
+    <!-- Universal Maintenance Overlay -->
+    <div id="maintenance-screen" class="fixed inset-0 z-[999999] bg-white flex flex-col items-center justify-center p-6 text-center hidden">
+        <i class="fas fa-tools text-6xl text-[var(--theme-dark-blue)] mb-6 animate-spin"></i>
+        <h1 class="text-3xl font-black text-gray-800 mb-2">App Under Maintenance</h1>
+        <p id="maintenance-msg" class="text-sm text-gray-500 font-bold mb-8">We are upgrading our servers to bring you a better experience.</p>
+        <a id="maintenance-apk-btn" href="#" target="_blank" class="hidden bg-black text-white px-8 py-4 rounded-full font-black shadow-lg hover:scale-105 transition-transform">Download New Update</a>
+    </div>
+
+    <!-- Admin Popup Ad Overlay -->
+    <div id="popup-ad-modal" class="fixed inset-0 z-[6000] bg-black/60 hidden items-center justify-center p-6 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] p-4 max-w-sm w-full relative shadow-2xl">
+            <i class="fas fa-times absolute top-4 right-4 text-gray-500 cursor-pointer z-10 text-xl bg-white/80 backdrop-blur rounded-full p-2" onclick="document.getElementById('popup-ad-modal').classList.add('hidden')"></i>
+            <div id="popup-ad-content" class="w-full"></div>
+        </div>
+    </div>
+
+    <!-- System Wide Notifications -->
+    <div id="sys-notif" class="sys-notif">
+        <div id="sys-notif-icon" class="w-10 h-10 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-lg"><i class="fas fa-bell"></i></div>
+        <div class="flex-1">
+            <h4 id="sys-notif-title" class="text-xs font-black text-gray-800">Title</h4>
+            <p id="sys-notif-desc" class="text-[10px] text-gray-500 font-bold leading-tight mt-0.5">Description</p>
+        </div>
+    </div>
+
+    <!-- UNIQUE DP VIEW MODAL -->
+    <div id="dp-view-modal" class="fixed inset-0 z-[6000] bg-black/80 hidden items-center justify-center p-4 transition-opacity backdrop-blur-md" onclick="closeDPView()">
+        <div id="dp-premium-card-wrapper" class="dp-premium-card w-full max-w-[320px] relative" onclick="event.stopPropagation()">
+            <div class="absolute -top-4 -right-4 w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white cursor-pointer hover:bg-white/40 transition shadow-lg z-20" onclick="closeDPView()">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="text-center mb-3">
+                <span id="dp-view-name" class="font-black text-lg text-white tracking-wide drop-shadow-md">Profile Photo</span>
+                <p class="text-[9px] text-white/70 font-bold uppercase tracking-widest mt-0.5">Verified User</p>
+            </div>
+            
+            <div class="dp-premium-img-wrap w-full aspect-square flex items-center justify-center relative bg-gray-100">
+                <img id="full-dp-img" src="" loading="lazy" class="w-full h-full object-cover hidden">
+                <div id="full-dp-fallback" class="w-full h-full flex items-center justify-center text-white font-black text-6xl hidden"></div>
+            </div>
+            
+            <div class="flex justify-center gap-6 mt-4 pb-2">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white text-xl cursor-pointer hover:bg-white/40 hover:-translate-y-1 transition shadow-lg backdrop-blur" onclick="closeDPView(); if(activeDpId) openChatRoom(activeDpId, document.getElementById('dp-view-name').innerText)">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-[var(--theme-dark-blue)] flex items-center justify-center text-white text-xl cursor-pointer hover:scale-105 transition shadow-[0_0_15px_rgba(0,180,255,0.6)]" onclick="closeDPView(); if(activeDpId) openFullProfile(activeDpId)">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DP Upload Crop Modal -->
+    <div id="dp-crop-modal" class="fixed inset-0 z-[999999] bg-black/95 hidden flex-col items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white rounded-[2rem] overflow-hidden shadow-2xl relative">
+            <div class="p-4 border-b flex justify-between items-center bg-gray-50">
+                <h3 class="font-black text-gray-800 text-sm tracking-widest uppercase">Crop Photo</h3>
+                <i class="fas fa-times text-gray-400 cursor-pointer text-xl active:scale-90 transition" onclick="closeDpCrop()"></i>
+            </div>
+            <div class="w-full aspect-square bg-gray-900 relative flex items-center justify-center">
+                <img id="dp-crop-img" class="max-w-full max-h-full block">
+            </div>
+            <div class="px-4 py-2 flex justify-center gap-6 bg-white border-t border-gray-100">
+                <button onclick="if(dpCropperInstance) dpCropperInstance.rotate(-90)" class="text-gray-600 p-2 active:scale-90 transition"><i class="fas fa-rotate-left"></i></button>
+                <button onclick="if(dpCropperInstance) dpCropperInstance.zoom(0.1)" class="text-gray-600 p-2 active:scale-90 transition"><i class="fas fa-magnifying-glass-plus"></i></button>
+                <button onclick="if(dpCropperInstance) dpCropperInstance.zoom(-0.1)" class="text-gray-600 p-2 active:scale-90 transition"><i class="fas fa-magnifying-glass-minus"></i></button>
+                <button onclick="if(dpCropperInstance) dpCropperInstance.rotate(90)" class="text-gray-600 p-2 active:scale-90 transition"><i class="fas fa-rotate-right"></i></button>
+            </div>
+            <div class="p-4 flex justify-between gap-3 bg-gray-50">
+                <button onclick="closeDpCrop()" class="flex-1 py-3 rounded-xl bg-gray-200 text-gray-700 font-bold active:scale-95 transition">Cancel</button>
+                <button onclick="applyDpCrop()" class="flex-1 py-3 rounded-xl btn-primary-theme font-bold flex items-center justify-center gap-2 active:scale-95 transition shadow-lg"><i class="fas fa-check"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GIPHY MODAL -->
+    <div id="giphy-modal" class="fixed inset-0 z-[6000] bg-white hidden flex-col transition-all">
+        <div class="p-4 pt-10 border-b border-gray-100 flex items-center gap-3 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-sm">
+            <i class="fas fa-arrow-left text-lg cursor-pointer text-gray-600 p-2 active:scale-90 transition" onclick="closeGiphyModal()"></i>
+            <div class="flex-1 relative">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input type="text" id="giphy-search-input" class="w-full bg-gray-100 border border-gray-200 p-3.5 pl-10 rounded-xl outline-none text-sm font-semibold focus:border-pink-400 focus:bg-white transition" placeholder="Search GIFs &amp; Stickers..." oninput="debounceGiphySearch(this.value)">
+            </div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Giphy-logo.svg" class="h-5 ml-2 opacity-50" alt="Giphy">
+        </div>
+        <div class="flex-1 overflow-y-auto bg-gray-50 p-3 pb-24">
+            <div id="giphy-results" class="grid grid-cols-2 gap-2">
+                <div class="col-span-2 text-center py-10 text-gray-400 font-bold text-xs italic">Search or explore trending GIFs!</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GIF PREVIEW MODAL -->
+    <div id="gif-preview-modal" class="fixed inset-0 z-[6500] bg-black/90 hidden flex-col items-center justify-center p-4">
+        <img id="gif-preview-img" class="w-full max-w-sm rounded-xl mb-4 max-h-[50vh] object-contain bg-black/20 shadow-2xl">
+        <input type="text" id="gif-caption-input" class="w-full max-w-sm bg-white/10 text-white placeholder-white/50 px-5 py-4 rounded-2xl outline-none border border-white/20 font-medium" placeholder="Add a nice caption...">
+        <div class="flex gap-4 mt-6 w-full max-w-sm">
+            <button onclick="closeGifPreview()" class="flex-1 bg-white/20 backdrop-blur text-white py-3.5 rounded-xl font-black uppercase tracking-widest text-xs active:scale-95 transition">Cancel</button>
+            <button onclick="confirmSendGif()" class="flex-1 bg-green-500 text-white py-3.5 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg active:scale-95 transition">Send GIF 🚀</button>
+        </div>
+    </div>
+    
+    <!-- VOICE NOTE PREVIEW MODAL (Voice Changers) -->
+    <div id="voice-preview-modal" class="fixed inset-0 z-[7000] bg-black/80 hidden flex-col items-center justify-end pb-8 px-4 transition-opacity">
+        <div class="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative animate-[slideUp_0.3s_ease-out]">
+            <i class="fas fa-times absolute top-5 right-5 text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full active:scale-90" onclick="closeVoicePreview()"></i>
+            <h3 class="font-black text-gray-800 mb-4 text-xl tracking-tight"><i class="fas fa-microphone text-[var(--theme-dark-blue)] mr-1"></i> Voice Note</h3>
+            
+            <audio id="vn-audio-player" controls="" class="w-full mb-6 h-10 outline-none"></audio>
+
+            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 pb-2">Apply Voice Effect</p>
+            <div class="grid grid-cols-4 gap-2 mb-6">
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl text-[10px] font-bold active:scale-95 transition border border-gray-200" onclick="applyVoiceEffect('normal')">Normal</button>
+                <button class="bg-blue-50 hover:bg-blue-100 text-blue-600 py-3 rounded-xl text-[10px] font-bold active:scale-95 transition border border-blue-200" onclick="applyVoiceEffect('chipmunk')">Chipmunk</button>
+                <button class="bg-red-50 hover:bg-red-100 text-red-600 py-3 rounded-xl text-[10px] font-bold active:scale-95 transition border border-red-200" onclick="applyVoiceEffect('deep')">Deep</button>
+                <button class="bg-purple-50 hover:bg-purple-100 text-purple-600 py-3 rounded-xl text-[10px] font-bold active:scale-95 transition border border-purple-200" onclick="applyVoiceEffect('fast')">Fast</button>
+            </div>
+
+            <button onclick="sendVoiceNote()" id="btn-send-vn" class="w-full bg-gradient-to-r from-green-400 to-green-600 text-white py-4 rounded-xl font-black text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition uppercase tracking-widest">
+                <i class="fas fa-paper-plane"></i> Send Audio
+            </button>
+        </div>
+    </div>
+
+    <!-- POLL CREATION MODAL -->
+    <div id="poll-modal" class="fixed inset-0 z-[6000] bg-white hidden flex-col transition-all">
+        <div class="p-4 pt-10 border-b border-gray-100 flex justify-between items-center bg-white/95 backdrop-blur sticky top-0 z-50 shadow-sm">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-arrow-left text-lg cursor-pointer text-gray-600 p-2 active:scale-90 transition" onclick="closePollModal()"></i>
+                <h2 class="text-xl font-black text-gray-800 tracking-tight">Create Poll 📊</h2>
+            </div>
+            <button onclick="sendPoll()" class="bg-green-500 text-white font-black uppercase tracking-widest text-[10px] px-4 py-2 rounded-xl shadow-md active:scale-95 transition">Send</button>
+        </div>
+        <div class="flex-1 overflow-y-auto bg-gray-50 p-4 pb-24">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-4">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Question</label>
+                <input type="text" id="poll-question" class="w-full p-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-400 outline-none text-sm font-bold mt-1 transition" placeholder="Ask a question...">
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-4">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1 mb-2 block">Options</label>
+                <div id="poll-options-container" class="space-y-2">
+                    <input type="text" class="poll-option-input w-full p-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-400 outline-none text-sm font-medium transition" placeholder="Option 1">
+                    <input type="text" class="poll-option-input w-full p-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-400 outline-none text-sm font-medium transition" placeholder="Option 2">
+                </div>
+                <button id="btn-add-poll-option" onclick="addPollOptionUI()" class="mt-3 text-[11px] font-black text-green-500 flex items-center gap-1 active:scale-95 transition p-2 hover:bg-green-50 rounded-lg w-max"><i class="fas fa-plus"></i> Add Option</button>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                <div>
+                    <span class="font-bold text-xs text-gray-700 block">Multiple Answers</span>
+                    <span class="text-[9px] text-gray-400 font-bold uppercase tracking-widest mt-0.5 block">Allow selecting more than one</span>
+                </div>
+                <label class="switch transform scale-90 m-0">
+                    <input type="checkbox" id="poll-multiple-toggle">
+                    <span class="slider-toggle"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cam Viewer Full Screen Modal -->
+    <div id="cam-viewer-modal" class="fixed inset-0 z-[999999] bg-black hidden flex-col items-center justify-center">
+        <div class="absolute top-10 left-6 z-10 flex gap-4 items-center">
+            <button id="cam-save-btn" class="hidden bg-black/60 backdrop-blur-md text-white px-4 py-2 rounded-full font-bold border border-white/20 active:scale-90 transition" onclick="saveViewingCamToGallery()">
+                <i class="fas fa-download"></i> Save
+            </button>
+        </div>
+        
+        <div class="absolute top-10 right-6 z-30 flex gap-4 items-center pointer-events-auto">
+            <div id="cam-timer-display" class="bg-black/60 backdrop-blur-md text-white px-5 py-2 rounded-full font-black text-xl border border-white/20 shadow-lg flex items-center gap-2 transition-colors duration-300" style="opacity: 0; pointer-events: none;">
+                <i class="fas fa-eye"></i> <span>View</span>
+            </div>
+            <i id="cam-close-cross" class="fas fa-times text-white text-2xl cursor-pointer bg-black/60 backdrop-blur-md w-10 h-10 flex items-center justify-center rounded-full border border-white/20 hover:bg-white/20 transition active:scale-90" onclick="completeCamView(false)"></i>
+        </div>
+        <div class="w-full h-full flex items-center justify-center relative bg-black">
+            <img id="cam-viewer-img" src="" class="max-w-full max-h-full object-contain select-none pointer-events-none">
+            <!-- SCRATCH REMOVED -->
+            <button id="cam-claim-btn" class="hidden absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-8 py-3 rounded-full font-black text-lg z-[100] shadow-xl border-2 border-white active:scale-95 transition" onclick="completeCamView(true)">Claim Reward &amp; Close</button>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-1.5 bg-gray-800 z-30">
+            <div id="cam-viewer-progress" class="h-full bg-blue-500 shadow-[0_0_15px_#00b4ff]" style="width: 100%;"></div>
+        </div>
+    </div>
+
+    <!-- View Full Profile Modal -->
+    <div id="full-profile-modal" class="fixed inset-0 z-[6000] bg-black/80 hidden items-center justify-center p-4 transition-opacity backdrop-blur-sm" onclick="closeFullProfile()">
+        <div class="w-full max-w-sm bg-white rounded-[2.5rem] shadow-2xl overflow-hidden transform scale-100 relative" onclick="event.stopPropagation()">
+            <div class="h-28 bg-gradient-to-r from-[var(--theme-dark-blue)] to-[#0077ff] w-full relative">
+                <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                <div class="absolute top-4 right-4">
+                    <i class="fas fa-times text-white cursor-pointer text-xl bg-black/20 backdrop-blur-md rounded-full p-2 hover:bg-black/40 transition active:scale-90" onclick="closeFullProfile()"></i>
+                </div>
+            </div>
+            
+            <div class="flex flex-col items-center px-6 pb-8 -mt-14 relative z-10">
+                <div class="w-28 h-28 rounded-full border-[6px] border-white overflow-hidden mb-3 shadow-xl bg-gray-100" id="fp-dp"></div>
+                
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-black text-gray-900 tracking-tight leading-tight" id="fp-name">Name</h2>
+                    <p class="text-[11px] font-black text-[var(--theme-dark-blue)] uppercase tracking-[2px] opacity-70" id="fp-id">@username</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 w-full mb-8">
+                    <div class="bg-gray-50 p-4 rounded-[1.5rem] border border-gray-100 text-center shadow-sm hover:bg-white transition cursor-default">
+                        <p class="text-xl font-black text-gray-800" id="fp-friends-count">0</p>
+                        <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest mt-0.5">Total Friends</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-[1.5rem] border border-gray-100 text-center shadow-sm hover:bg-white transition cursor-default">
+                        <p class="text-xl font-black text-gray-800" id="fp-snaps-count">0</p>
+                        <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest mt-0.5">Cams Shared</p>
+                    </div>
+                </div>
+                
+                <div class="w-full bg-blue-50/30 border border-blue-100/50 p-5 rounded-[1.8rem] mb-8 relative shadow-inner min-h-[100px] flex flex-col justify-center">
+                    <div class="absolute -top-3 left-6 bg-white px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+                        <p class="text-[8px] font-black text-blue-500 uppercase tracking-widest flex items-center gap-1"><i class="fas fa-signature"></i> About User</p>
+                    </div>
+                    <div id="fp-bio" class="text-[13px] font-semibold text-gray-600 leading-relaxed text-center break-words italic px-2">Loading bio details...</div>
+                </div>
+
+                <div class="w-full flex gap-3" id="fp-actions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Friend Context Menu -->
+    <div id="friend-context-menu" class="context-menu-sheet" onclick="this.style.display='none'">
+        <div class="context-sheet-body" onclick="event.stopPropagation()">
+             <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-4"></div>
+             
+             <!-- Context Menu Stats Section -->
+             <div id="context-menu-stats" class="flex justify-around bg-blue-50 p-4 rounded-2xl mb-6 hidden border border-blue-100 shadow-sm">
+                 <div class="text-center">
+                     <p class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Total Revenue</p>
+                     <p class="text-lg font-black text-[var(--theme-dark-blue)]" id="context-stat-rev">₹0.00</p>
+                 </div>
+                 <div class="text-center">
+                     <p class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Cams Viewed</p>
+                     <p class="text-lg font-black text-[var(--theme-dark-blue)]" id="context-stat-views">0</p>
+                 </div>
+             </div>
+
+             <div class="flex flex-col gap-2">
+                 <div class="p-3.5 rounded-2xl bg-gray-50 flex items-center gap-4 font-bold text-sm cursor-pointer hover:bg-gray-100 transition" onclick="openFullProfile(activeContextId)">
+                     <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center"><i class="fas fa-user-check"></i></div>
+                     <span>View Full Profile</span>
+                 </div>
+                 <div id="pin-chat-action" class="p-3.5 rounded-2xl bg-gray-50 flex items-center gap-4 font-bold text-sm cursor-pointer hover:bg-gray-100 transition" onclick="togglePinChat()">
+                     <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center" id="pin-chat-icon-box"><i class="fas fa-thumbtack" id="pin-chat-icon"></i></div>
+                     <span id="pin-chat-text">Pin Chat</span>
+                 </div>
+                 <div id="mute-friend-action" class="p-3.5 rounded-2xl bg-gray-50 flex items-center gap-4 font-bold text-sm cursor-pointer hover:bg-gray-100 transition" onclick="toggleMute()">
+                     <div class="w-9 h-9 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center" id="mute-icon-box"><i class="fas fa-volume-mute" id="mute-icon"></i></div>
+                     <span id="mute-text">Mute Notifications</span>
+                 </div>
+                 
+                 <div id="clear-chat-action" class="p-3.5 rounded-2xl bg-yellow-50 text-yellow-600 flex items-center gap-4 font-bold text-sm cursor-pointer hover:bg-yellow-100 transition" onclick="clearChatFromList()">
+                     <div class="w-9 h-9 rounded-full bg-yellow-100 flex items-center justify-center"><i class="fas fa-broom"></i></div>
+                     <span>Clear Chat</span>
+                 </div>
+                 <div id="block-user-action" class="p-3.5 rounded-2xl bg-red-50 text-red-500 flex items-center gap-4 font-bold text-sm cursor-pointer hover:bg-red-100 transition" onclick="blockUserFromList()">
+                     <div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center"><i class="fas fa-ban"></i></div>
+                     <span>Block User</span>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Individual Message Actions Menu -->
+    <div id="message-action-menu" onclick="closeMessageActions()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-6"></div>
+            <div class="space-y-0.5">
+                <div class="action-item text-gray-800 bg-white hover:bg-gray-50 border-b border-gray-50" onclick="startMultiSelectFromMenu()">
+                    <span class="w-full text-center">Select Message</span>
+                </div>
+                
+                <div id="action-edit-msg" class="action-item text-gray-800 bg-white hover:bg-gray-50 border-b border-gray-50 hidden" onclick="startEditMessage()">
+                    <span class="w-full text-center">Edit Message</span>
+                </div>
+
+                <div class="action-item text-gray-800 bg-white hover:bg-gray-50 border-b border-gray-50" onclick="initiateForward()">
+                    <span class="w-full text-center">Forward Message</span>
+                </div>
+
+                <div class="action-item text-gray-800 bg-white hover:bg-gray-50 border-b border-gray-50 hidden" id="action-save-media" onclick="downloadActiveMedia()">
+                    <span class="w-full text-center">Save to Device</span>
+                </div>
+                
+                
+                <div class="action-item text-gray-800 bg-white hover:bg-gray-50 border-b border-gray-50" onclick="deleteMessageLocally()">
+                    <span class="w-full text-center">Delete for Me</span>
+                </div>
+
+                <div class="action-item text-gray-400 justify-center mt-4" onclick="closeMessageActions()">
+                    <span class="w-full text-center font-bold uppercase tracking-widest text-[10px]">Close Menu</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pinned Messages Modal -->
+    <div id="pinned-messages-modal" class="fixed inset-0 z-[6000] bg-white hidden flex-col transition-transform">
+        <div class="p-4 pt-10 border-b flex items-center gap-4 bg-white/90 backdrop-blur sticky top-0 z-50 shadow-sm">
+            <i class="fas fa-arrow-down text-xl cursor-pointer text-gray-600 active:scale-90 transition p-2 bg-gray-100 rounded-full" onclick="closePinnedMessages()"></i>
+            <h2 class="text-lg font-black text-gray-800">Pinned Vault 📌</h2>
+        </div>
+        <div class="flex-1 overflow-y-auto bg-gray-50 p-4" id="pinned-messages-list">
+        </div>
+    </div>
+
+    <!-- CHAT IN-BUILT MEDIA PREVIEW (PINCH-TO-ZOOM) -->
+    <div id="chat-media-preview-modal" class="fixed inset-0 z-[8000] bg-black hidden flex-col transition-opacity duration-300">
+        <div class="absolute top-0 left-0 right-0 p-4 pt-8 flex justify-between items-center z-50 bg-gradient-to-b from-black/80 to-transparent">
+            <i class="fas fa-arrow-left text-white text-xl p-2 cursor-pointer active:scale-90 bg-white/10 rounded-full backdrop-blur" onclick="closeChatMediaPreview()"></i>
+            <div class="flex gap-4">
+                <i class="fas fa-download text-white text-xl p-2 cursor-pointer active:scale-90 bg-white/10 rounded-full backdrop-blur" id="preview-download-btn" onclick="downloadMediaToDevice(currentPreviewMediaUrl, currentPreviewMediaType)"></i>
+            </div>
+        </div>
+        <div class="w-full h-full flex items-center justify-center relative overflow-hidden" id="pinch-zoom-container" ontouchstart="handlePinchStart(event)" ontouchmove="handlePinchMove(event)" ontouchend="handlePinchEnd(event)">
+            <img id="chat-preview-img" class="max-w-full max-h-full object-contain hidden transform origin-center transition-transform duration-100">
+            <video id="chat-preview-vid" class="max-w-full max-h-full object-contain hidden" controls="" playsinline=""></video>
+        </div>
+    </div>
+
+    <!-- MULTI-MEDIA SEND CAROUSEL MODAL -->
+    <div id="multi-media-send-modal" class="fixed inset-0 z-[6000] bg-black hidden flex-col">
+        <div class="absolute top-0 left-0 right-0 p-4 pt-8 flex justify-between items-center z-50 bg-gradient-to-b from-black/80 to-transparent text-white">
+            <i class="fas fa-times text-2xl cursor-pointer p-2" onclick="closeMultiMediaModal()"></i>
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col items-center cursor-pointer" onclick="toggleMultiMediaDestructive()">
+                    <div id="destructive-icon-wrapper" class="w-8 h-8 rounded-full border-2 border-white/50 flex items-center justify-center font-bold text-xs transition-colors bg-black/50 backdrop-blur">
+                        <span id="destructive-timer-text"><i class="fas fa-stopwatch"></i></span>
+                    </div>
+                    <span class="text-[8px] mt-1 font-bold tracking-widest uppercase text-white/80">Timer Mode</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 w-full flex items-center justify-center relative bg-[#111] pt-16 pb-32">
+            <img id="multi-preview-img" class="max-w-full max-h-full object-contain hidden shadow-2xl">
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 bg-black/70 backdrop-blur-xl pb-8 pt-4 z-50 border-t border-white/10">
+            <div class="flex gap-3 overflow-x-auto px-4 pb-4 scrollbar-hide items-center" id="multi-media-thumbnails"></div>
+            
+            <div class="flex items-center gap-3 px-4">
+                <input type="text" id="multi-media-caption" placeholder="Add a caption..." class="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/50 outline-none rounded-full px-5 py-3.5 text-sm font-medium focus:bg-white/20 transition">
+                <button onclick="sendMultiMedia()" id="btn-send-multimedia" class="w-12 h-12 bg-gradient-to-r from-green-400 to-green-600 text-white rounded-full flex items-center justify-center text-lg shadow-[0_4px_15px_rgba(74,222,128,0.4)] active:scale-90 transition">
+                    <i class="fas fa-paper-plane relative -left-0.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen" class="fixed inset-0 z-[10000] auth-bg flex flex-col items-center justify-center p-6 transition-all duration-300 overflow-y-auto">
+        <div id="auth-intro-view" class="w-full max-w-sm flex flex-col items-center animate-[fadeIn_0.5s_ease-out]">
+            <div class="mb-10 text-center">
+                <img id="auth-logo-img" src="" class="w-24 h-24 mx-auto mb-4 rounded-[2rem] shadow-[0_10px_30px_rgba(0,0,0,0.2)] hidden object-cover border-2 border-white app-blink-anim">
+                <i id="auth-logo-icon" class="fas fa-camera text-black text-7xl drop-shadow-md mb-2 relative">
+                    <i class="fas fa-sparkles text-black text-xl absolute -top-1 -right-4"></i>
+                </i>
+                <h1 class="text-4xl font-black text-black tracking-tighter mt-2 drop-shadow-sm">CamCash</h1>
+            </div>
+
+            <div id="saved-account-card" class="bg-white/30 backdrop-blur-xl p-6 rounded-[2rem] w-full mb-8 flex flex-col items-center border border-white/40 hidden shadow-[0_10px_40px_rgba(0,0,0,0.1)] transition-transform active:scale-95 relative">
+                <button onclick="clearSavedAccount(); event.stopPropagation();" class="absolute top-4 right-4 text-black/50 hover:text-black transition active:scale-90 p-2"><i class="fas fa-times text-xl"></i></button>
+                <div id="saved-dp" class="w-20 h-20 rounded-full bg-blue-500 flex items-center justify-center text-white text-3xl font-black mb-3 overflow-hidden border-[3px] border-white shadow-lg"></div>
+                <h2 id="saved-name" class="text-lg font-black text-black mb-1 tracking-tight drop-shadow-md">Name</h2>
+                <p class="text-[10px] text-black/70 font-bold mb-5 uppercase tracking-widest">Tap to Log In</p>
+                <button onclick="handleSavedLogin()" id="btn-quick-login" class="w-full bg-white text-black py-4 rounded-2xl font-black shadow-lg text-sm tracking-wide flex justify-center items-center gap-2">
+                    <span>Quick Login</span><i class="fas fa-sign-in-alt"></i>
+                </button>
+            </div>
+
+            <div id="auth-main-buttons" class="w-full space-y-4">
+                <button onclick="showAuthForm('login')" class="w-full btn-primary-theme py-[16px] rounded-full font-black shadow-xl text-sm tracking-wider uppercase transition active:scale-95">Log In</button>
+                <button onclick="showAuthForm('register')" class="w-full bg-white/20 backdrop-blur-md border border-white/50 text-black py-[16px] rounded-full font-black shadow-lg text-sm tracking-wider uppercase transition active:scale-95 hover:bg-white/30">Sign Up</button>
+            </div>
+        </div>
+
+        <div id="form-login" class="bg-white w-full max-w-sm rounded-[2.5rem] p-8 hidden shadow-2xl relative animate-[fadeIn_0.3s_ease-out]">
+            <button onclick="backToAuthHome()" class="absolute top-6 left-6 text-gray-400 text-lg active:scale-90 p-2"><i class="fas fa-arrow-left"></i></button>
+            <h2 class="text-2xl font-black text-center mb-6 mt-2 text-gray-800">Log In</h2>
+            <div class="space-y-4">
+                <div class="input-group">
+                    <input type="text" id="login-user" class="input-field bg-gray-50" placeholder="Username">
+                </div>
+                <div class="input-group relative">
+                    <input type="password" id="login-pass" class="input-field bg-gray-50" placeholder="Password">
+                    <i class="fas fa-eye input-icon" id="toggle-login-pass" onclick="togglePassword('login-pass', this)"></i>
+                </div>
+                <button onclick="handleLogin()" id="btn-login" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition tracking-widest uppercase text-sm mt-2">
+                    Log In
+                </button>
+            </div>
+        </div>
+
+        <div id="form-register" class="bg-white w-full max-w-sm rounded-[2.5rem] p-8 hidden shadow-2xl relative animate-[fadeIn_0.3s_ease-out]">
+            <button onclick="backToAuthHome()" class="absolute top-6 left-6 text-gray-400 text-lg active:scale-90 p-2"><i class="fas fa-arrow-left"></i></button>
+            <h2 class="text-2xl font-black text-center mb-6 mt-2 text-gray-800">Sign Up</h2>
+            <div class="space-y-4">
+                <div class="input-group">
+                    <input type="text" id="reg-user" class="input-field bg-gray-50" placeholder="Username" oninput="checkUsername(this.value)">
+                    <i class="fas fa-at input-icon" id="reg-user-icon"></i>
+                </div>
+                <p id="user-check-msg" class="text-[10px] ml-2 -mt-3 font-bold h-3"></p>
+                
+                <div class="input-group">
+                    <input type="number" id="reg-age" class="input-field bg-gray-50" placeholder="Your Age (18+ required)">
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="reg-email" class="input-field bg-gray-50" placeholder="Email Address">
+                </div>
+                <div class="input-group relative">
+                    <input type="password" id="reg-pass" class="input-field bg-gray-50" placeholder="Password (Min 6 chars)">
+                    <i class="fas fa-eye input-icon" id="toggle-reg-pass" onclick="togglePassword('reg-pass', this)"></i>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-ref-code" class="input-field bg-gray-50" placeholder="Referral Code (Optional)">
+                </div>
+                <div class="flex items-center gap-2 px-2 pb-2">
+                    <input type="checkbox" id="terms-check" class="w-4 h-4 rounded text-[var(--theme-dark-blue)] accent-black">
+                    <label for="terms-check" class="text-[10px] text-gray-500 font-bold">I agree to the <span class="text-[var(--theme-dark-blue)] underline cursor-pointer" onclick="showPolicy('privacy')">Privacy Policy</span></label>
+                </div>
+                <button onclick="handleSignup()" id="btn-signup" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition tracking-widest uppercase text-sm mt-2">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+
+        <p class="absolute bottom-6 text-black/50 text-[9px] text-center font-bold tracking-widest uppercase">Secured by Firebase &amp; CamCash Anti-Fraud</p>
+    </div>
+
+    <!-- NEW USER ONBOARDING SCREEN -->
+    <div id="onboarding-screen" class="fixed inset-0 z-[99999] bg-white hidden flex-col transition-all duration-300 transform translate-x-full">
+        <div id="ob-step-1" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+            <h2 class="text-3xl font-black mb-2">Set Up Profile</h2>
+            <p class="text-gray-500 font-bold mb-8 text-sm">Add a photo to help friends find you.</p>
+            <div class="w-32 h-32 rounded-full bg-blue-50 mb-4 flex items-center justify-center text-4xl text-blue-500 cursor-pointer overflow-hidden relative border-4 border-white shadow-xl hover:scale-105 transition" onclick="document.getElementById('ob-dp-upload').click()">
+                <img id="ob-dp-preview" class="hidden w-full h-full object-cover">
+                <i id="ob-dp-icon" class="fas fa-camera"></i>
+            </div>
+            <input type="file" id="ob-dp-upload" hidden="" accept="image/*" onchange="handleObDp(this)">
+            <input type="text" id="ob-bio" placeholder="Write a short bio..." class="w-full bg-gray-50 border border-gray-100 p-4 rounded-2xl font-bold text-sm mb-6 outline-none focus:border-blue-400">
+            <button onclick="nextObStep(2)" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div id="ob-step-2" class="flex-1 flex flex-col items-center justify-center p-6 text-center hidden">
+            <div class="w-24 h-24 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center text-5xl mb-6 shadow-sm"><i class="fas fa-camera-retro"></i></div>
+            <h2 class="text-3xl font-black mb-2">Send Cams, Earn Cash</h2>
+            <p class="text-gray-500 font-bold mb-8 text-sm px-4">Get paid for every full view on your Cams. The more friends you have, the more you earn.</p>
+            <button onclick="nextObStep(3)" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div id="ob-step-3" class="flex-1 flex flex-col items-center justify-center p-6 text-center hidden">
+            <div class="w-24 h-24 bg-green-50 text-green-500 rounded-full flex items-center justify-center text-5xl mb-6 shadow-sm"><i class="fas fa-shield-alt"></i></div>
+            <h2 class="text-3xl font-black mb-2">100% Private &amp; Secure</h2>
+            <p class="text-gray-500 font-bold mb-8 text-sm px-4">Screenshots are blocked. Cams are verified before earning. E2E Encrypted chats.</p>
+            <button onclick="finishOnboarding()" class="w-full btn-primary-theme py-4 rounded-2xl font-black shadow-lg active:scale-95 transition">Start Earning 🚀</button>
+        </div>
+    </div>
+
+    <!-- Settings Fixed Header -->
+    <div id="settings-header" class="settings-header-fixed">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer shadow-sm active:scale-90 transition" id="settings-back-btn">
+                <i class="fas fa-arrow-left text-gray-800"></i>
+            </div>
+            <h2 id="settings-title" class="text-xl font-black text-gray-800 tracking-tight">Settings</h2>
+        </div>
+    </div>
+
+    <!-- Delivering Overlay -->
+    <div id="delivering-overlay" class="delivering-overlay">
+        <div id="delivering-content" class="flex flex-col items-center">
+            <div class="radar-spinner !w-16 !h-16 !border-t-white"></div>
+            <h2 class="text-2xl font-black uppercase tracking-widest mt-4 drop-shadow-md">Sending Cam...</h2>
+            <p class="text-blue-300 font-bold mt-2 text-sm">Don't close the app</p>
+        </div>
+        <div id="delivered-content" class="hidden flex flex-col items-center">
+            <div class="delivered-check"><i class="fas fa-check"></i></div>
+            <h2 class="text-3xl font-black uppercase tracking-widest mt-6 drop-shadow-md">Delivered!</h2>
+            <p class="text-green-300 font-bold mt-2 text-sm">Cam sent successfully 🚀</p>
+        </div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splash" class="fixed inset-0 z-[9999] auth-bg hidden flex-col items-center justify-center text-black">
+        <img id="splash-logo-img" src="" class="w-28 h-28 mb-6 rounded-[2rem] shadow-2xl hidden object-cover border-4 border-white app-blink-anim">
+        <div id="splash-logo-icon" class="text-7xl mb-6 app-blink-anim relative">
+            <i class="fas fa-camera text-black drop-shadow-md"></i>
+            <i class="fas fa-sparkles text-black text-2xl absolute -top-1 -right-4"></i>
+        </div>
+        <h1 class="text-4xl font-extrabold italic tracking-wider drop-shadow-lg">CamCash</h1>
+        <p id="splash-loading-text" class="mt-3 opacity-80 font-mono text-xs font-bold tracking-widest uppercase">Initializing Secure Engine...</p>
+    </div>
+
+    <!-- Processing Modal -->
+    <div id="processing-modal" class="processing-modal">
+        <div class="radar-spinner !border-white/30 !border-t-white"></div>
+        <h2 class="text-xl font-mono font-bold tracking-widest text-white mt-2" id="processing-text">UPLOADING...</h2>
+    </div>
+
+    <!-- Earning Toast -->
+    <div id="earningToast" class="earning-popup">
+        <span id="toastIcon">💸</span> <span id="toastMsg">+ ₹0 Credited!</span>
+    </div>
+
+    <!-- Header (Dynamic) -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-4 flex justify-between items-center transition-all duration-300 pointer-events-none" id="mainHeader">
+        <div class="flex items-center gap-2">
+            <div class="glass p-2 px-4 rounded-full flex items-center gap-2 cursor-pointer pointer-events-auto shadow-sm active:scale-95 transition" onclick="showScreen('wallet')">
+                <i class="fas fa-wallet text-[var(--theme-dark-blue)]"></i>
+                <span class="font-bold text-gray-800 text-sm">₹<span id="balance">0.00</span></span>
+            </div>
+            <div onclick="showPlanDetails()" id="header-premium-badge" class="hidden pointer-events-auto active:scale-95 transition">
+                <div class="golden-badge">
+                    <i class="fas fa-crown text-[8px]"></i>
+                    <span id="badge-plan-name">PLAN</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+             <div onclick="openSearchModal()" class="pointer-events-auto w-10 h-10 rounded-full bg-white/50 backdrop-blur-md flex items-center justify-center text-gray-800 shadow-sm cursor-pointer active:scale-90 transition border border-white/40">
+                <i class="fas fa-search text-sm"></i>
+            </div>
+            <div onclick="showScreen('notifications-screen')" class="pointer-events-auto w-10 h-10 rounded-full bg-white/50 backdrop-blur-md flex items-center justify-center text-gray-800 shadow-sm cursor-pointer relative active:scale-90 transition border border-white/40">
+                <i class="fas fa-bell text-sm"></i>
+                <div id="bell-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white text-[9px] font-black text-white flex items-center justify-center shadow-sm">0</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICATIONS SCREEN -->
+    <div id="notifications-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="space-y-6">
+            <div id="notif-req-section" class="hidden">
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4 mb-3">Friend Requests</p>
+                <div id="notif-request-list" class="space-y-3"></div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between ml-4 mb-3">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Recent Activity &amp; Broadcasts</p>
+                    <button onclick="state.requests=[]; state.broadcastNotifs=[]; renderNotifications();" class="text-[9px] text-[var(--theme-dark-blue)] font-bold uppercase tracking-widest bg-blue-50 px-2 py-1 rounded-full">Clear All</button>
+                </div>
+                <div id="notif-activity-list" class="space-y-3">
+                    <div class="text-center py-10 text-gray-400 text-xs italic bg-white rounded-3xl border border-dashed border-gray-200">No recent activity found</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Camera Screen -->
+    <div id="camera" class="screen !bg-transparent">
+        <video id="video-preview" autoplay="" playsinline="" muted=""></video>
+        <canvas id="capture-canvas" class="hidden"></canvas>
+        
+        <div id="cam-loading-indicator" class="absolute inset-0 bg-black flex flex-col items-center justify-center z-10 transition-opacity duration-300">
+            <div class="radar-spinner !border-t-white"></div>
+            <p class="text-white font-bold text-xs tracking-widest mt-2 uppercase">Camera Init...</p>
+        </div>
+
+        <div class="snap-btn-container">
+            <div class="snap-btn" id="mainSnapBtn">
+                <div></div>
+            </div>
+        </div>
+
+        <div id="ai-scanner" class="scanner-overlay" style="display:none !important;">
+            <div class="scan-line"></div>
+            <div class="ai-hud-corner tl"></div>
+            <div class="ai-hud-corner tr"></div>
+            <div class="ai-hud-corner bl"></div>
+            <div class="ai-hud-corner br"></div>
+            <div class="analyzing-text">AI VISION ACTIVE</div>
+        </div>
+
+        <div class="fixed right-4 top-24 z-20 flex flex-col gap-4">
+            <button onclick="toggleAILens()" id="btn-ai-lens" style="display:none !important;" class="w-10 h-10 rounded-full bg-black/40 backdrop-blur text-white border border-white/20 flex items-center justify-center shadow-md active:scale-90 transition">
+                <i class="fas fa-brain text-sm"></i>
+            </button>
+             <button onclick="switchCamera()" class="w-10 h-10 rounded-full bg-black/40 backdrop-blur text-white border border-white/20 flex items-center justify-center shadow-md active:scale-90 transition">
+                <i class="fas fa-sync-alt text-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Search & Chat List Screen (Friends) -->
+    <div id="chats" class="screen pt-6 px-4 bg-white relative overflow-hidden">
+        
+        <div id="ptr-spinner" class="w-full flex justify-center absolute top-0 left-0 right-0 z-[100] transition-transform duration-300 transform -translate-y-full pt-4">
+            <div class="bg-white rounded-full px-4 py-2 shadow-md flex items-center gap-2 text-[var(--theme-dark-blue)] font-bold text-xs">
+                <i class="fas fa-sync-alt" id="ptr-icon"></i> Refreshing...
+            </div>
+        </div>
+
+        <div id="top-ad-banner" class="hidden w-full mb-4 rounded-2xl overflow-hidden shadow-sm"></div>
+        <div id="chatlist-video-ad" class="hidden w-full aspect-video mb-4 rounded-2xl overflow-hidden shadow-sm bg-black relative">
+            <span class="absolute top-2 left-2 z-10 bg-black/50 backdrop-blur text-white text-[8px] px-2 py-1 rounded font-bold uppercase tracking-widest">Sponsored</span>
+            <video id="chat-video-player" controls="" playsinline="" class="w-full h-full object-cover"></video>
+        </div>
+
+        <div class="flex justify-between items-center mb-4 px-1">
+            <h2 class="text-2xl font-black text-gray-800 tracking-tight">CamCash</h2>
+            <div class="flex gap-2.5">
+                <button onclick="showScreen('notifications-screen')" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-700 active:scale-90 transition shadow-sm relative">
+                    <i class="fas fa-bell text-sm"></i>
+                    <div id="chatlist-req-badge" class="hidden absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white text-[8px] font-black text-white flex items-center justify-center shadow-sm">0</div>
+                </button>
+                <button onclick="showScreen('app-settings')" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-700 active:scale-90 transition shadow-sm">
+                    <i class="fas fa-cog text-sm"></i>
+                </button>
+                <button onclick="openSearchModal()" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-700 active:scale-90 transition shadow-sm">
+                    <i class="fas fa-search text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="chat-inline-loader" class="hidden bg-blue-50/80 backdrop-blur border border-blue-100 rounded-xl p-3 mb-3 flex items-center justify-center gap-2 text-blue-600 text-xs font-bold shadow-sm transition-all duration-300">
+            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+        </div>
+
+        <div id="friend-list" class="grid grid-cols-1 gap-1 pb-24"></div>
+
+        
+
+        <button onclick="openSearchModal()" class="fixed bottom-20 right-5 w-14 h-14 bg-gradient-to-r from-[var(--theme-dark-blue)] to-[var(--theme-light-blue)] rounded-full shadow-[0_4px_20px_rgba(0,180,255,0.4)] text-white text-xl flex items-center justify-center z-50 active:scale-90 transition hover:scale-105 border-2 border-white/50">
+            <i class="fas fa-user-plus relative -left-0.5"></i>
+        </button>
+    </div>
+
+    <!-- 3. Real Chat Room -->
+    <div id="chat-room" class="fixed inset-0 z-[70] chat-room-redesign hidden flex-col">
+        <div id="multi-select-header" class="hidden absolute top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur border-b z-[60] flex items-center justify-between px-4 shadow-sm">
+           <div class="flex items-center gap-4">
+               <i class="fas fa-arrow-left text-lg cursor-pointer text-gray-600 p-2" onclick="exitMultiSelect()"></i>
+               <span id="multi-select-count" class="font-bold text-gray-800 text-sm">1 Selected</span>
+           </div>
+           <i class="fas fa-trash text-red-500 text-lg cursor-pointer active:scale-90 transition p-2 bg-red-50 rounded-full" onclick="deleteSelectedMessages()"></i>
+        </div>
+
+        <div class="px-2 py-2 border-b flex flex-col bg-white/80 backdrop-blur-xl sticky top-0 z-10 shadow-sm transition-all duration-300">
+            <div id="chat-search-container" class="hidden w-full px-2 pb-2 animate-[fadeIn_0.2s]">
+                <div class="relative flex items-center">
+                    <input type="text" id="chat-msg-search-input" class="w-full bg-gray-100 border border-gray-200 p-2.5 pl-9 rounded-xl outline-none text-xs font-bold focus:border-blue-400" placeholder="Search messages in this chat..." oninput="filterChatMessages(this.value)">
+                    <i class="fas fa-search absolute left-3 text-gray-400 text-[10px]"></i>
+                    <i class="fas fa-times absolute right-3 text-gray-400 cursor-pointer p-1" onclick="toggleChatSearch()"></i>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 mt-1 sm:mt-2">
+                <i class="fas fa-arrow-left text-lg cursor-pointer p-2 text-gray-700 active:scale-90 transition" onclick="closeChatRoom()"></i>
+                <div id="chat-user-img" onclick="if(currentChatId !== 'camcash_official' &amp;&amp; currentChatId !== 'global') openFullProfile(currentChatId)" class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold overflow-hidden cursor-pointer bg-gray-100 relative shadow-sm border border-black/5"></div>
+                <div class="flex-1">
+                    <h3 id="chat-user-name" class="font-bold text-sm leading-tight text-gray-800 flex items-center tracking-tight">CamCash</h3>
+                    <span id="chat-user-status" class="text-[10px] text-green-600 font-semibold flex items-center gap-1">Online</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i id="btn-chat-search-trigger" class="fas fa-search info-button-header text-gray-600 p-2 bg-gray-100 rounded-full active:scale-90 transition" onclick="toggleChatSearch()"></i>
+                    <i class="fas fa-thumbtack info-button-header text-gray-600 p-2 bg-gray-100 rounded-full relative active:scale-90 transition" onclick="openPinnedMessages()"><span id="pin-badge" class="hidden absolute top-0 right-0 w-2.5 h-2.5 border-2 border-white bg-red-500 rounded-full"></span></i>
+                    <i class="fas fa-info-circle info-button-header text-gray-600 p-2 bg-gray-100 rounded-full active:scale-90 transition" onclick="openChatSettings()"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 flex flex-col gap-1 pb-24 scroll-smooth">
+            <!-- Messages rendered here -->
+        </div>
+
+        <!-- Scroll To Bottom FAB -->
+        <div id="chat-scroll-fab" onclick="scrollToBottom(true)" class="hidden absolute bottom-24 right-4 w-10 h-10 bg-white text-[var(--theme-dark-blue)] rounded-full flex items-center justify-center shadow-[0_4px_15px_rgba(0,0,0,0.1)] z-50 cursor-pointer transition-transform active:scale-90 border border-gray-100 hover:bg-gray-50">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+
+        <div class="relative z-20 flex flex-col bg-white shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+            <div id="chat-reply-bar" class="reply-preview-container hidden">
+                 <div class="reply-preview">
+                    <div class="flex items-center flex-1 overflow-hidden">
+                        <div class="flex-1 overflow-hidden">
+                            <p id="reply-user-name" class="text-[10px] uppercase tracking-wider text-[var(--theme-dark-blue)]">User</p>
+                            <p id="reply-text-content" class="reply-text text-[11px] text-gray-600">Message body...</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-times text-gray-400 p-1.5 bg-white rounded-full shadow-sm cursor-pointer ml-2 hover:text-red-500 transition" onclick="cancelReply()"></i>
+                 </div>
+            </div>
+
+            <!-- Blocked Banner Placeholder -->
+            <div id="blocked-chat-banner" class="hidden w-full p-4 text-center bg-red-50 text-red-600 font-bold text-xs cursor-pointer shadow-inner border-t border-red-100" onclick="unblockUser(currentChatId)">
+                You blocked this user. Tap to unblock.
+            </div>
+
+            <!-- Voice Effect Menu -->
+            <div id="voice-effect-menu" class="hidden absolute bottom-[70px] left-2 bg-white/90 backdrop-blur-xl border border-purple-100 shadow-[0_10px_30px_rgba(0,0,0,0.1)] rounded-2xl p-2 flex gap-2 z-50 overflow-x-auto max-w-[95%] scrollbar-hide">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="whatsapp-input-container" id="main-chat-input-container">
+                <div id="emoji-picker" class="hidden absolute bottom-[70px] left-2 bg-white/95 backdrop-blur-xl border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.1)] rounded-2xl p-3 grid grid-cols-6 gap-3 z-50">
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('😀')">😀</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('😂')">😂</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('❤️')">❤️</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('🔥')">🔥</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('👍')">👍</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('🙏')">🙏</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('😎')">😎</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('😭')">😭</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('🥺')">🥺</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('✨')">✨</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('💯')">💯</span>
+                    <span class="cursor-pointer text-2xl hover:scale-125 transition" onclick="insertEmoji('💸')">💸</span>
+                </div>
+
+                <!-- MOVED OUTSIDE OVERFLOW:HIDDEN BOX -->
+                <!-- Attachment Popup Menu (UPDATED - Create Poll Only) -->
+                <div id="attachment-menu" class="attachment-menu" style="width: 160px;">
+                    <div class="attach-btn" onclick="openRapidFire('create'); toggleAttachmentMenu(event);"><i class="fas fa-bolt text-red-500 text-lg w-5"></i> Rapid Fire Challenge</div>
+                    <div class="attach-btn" onclick="openPollModal(); toggleAttachmentMenu(event);"><i class="fas fa-poll text-green-500 text-lg w-5"></i> Create Poll</div>
+                    <div class="attach-btn" onclick="sendGameInvite(); toggleAttachmentMenu(event);"><i class="fas fa-gamepad text-orange-500 text-lg w-5"></i> Tic-Tac-Toe</div>
+                    <div class="attach-btn" onclick="sendRPSInvite(); toggleAttachmentMenu(event);"><i class="fas fa-hand-scissors text-blue-500 text-lg w-5"></i> Rock Paper Scissors</div>
+                    <div class="attach-btn" onclick="sendBingoInvite(); toggleAttachmentMenu(event);"><i class="fas fa-dice text-purple-500 text-lg w-5"></i> Bingo 1-25</div>
+                </div>
+
+                <!-- Scheduled Popup Menu -->
+                <div id="schedule-menu" class="hidden absolute bottom-[70px] left-[90px] bg-white/95 backdrop-blur border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.1)] rounded-2xl p-2 flex flex-col gap-1 z-50 w-32">
+                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest px-2 pt-1 mb-1">Lock msg for:</span>
+                    <button onclick="setScheduleDelay(10)" class="text-[11px] font-bold text-gray-700 hover:bg-gray-100 p-2 rounded-xl text-left transition">10 Secs</button>
+                    <button onclick="setScheduleDelay(60)" class="text-[11px] font-bold text-gray-700 hover:bg-gray-100 p-2 rounded-xl text-left transition">1 Min</button>
+                    <button onclick="setScheduleDelay(300)" class="text-[11px] font-bold text-gray-700 hover:bg-gray-100 p-2 rounded-xl text-left transition">5 Mins</button>
+                    <button onclick="setCustomSchedule()" class="text-[11px] font-bold text-[var(--theme-dark-blue)] hover:bg-blue-50 p-2 rounded-xl text-left transition">Custom...</button>
+                    <button onclick="setScheduleDelay(0)" class="text-[11px] font-bold text-red-500 hover:bg-red-50 p-2 rounded-xl text-left transition mt-1 border-t border-red-50">None</button>
+                </div>
+
+                <div class="whatsapp-input-box relative flex items-center w-full">
+                    
+                    <!-- Voice Recording UI Overlay (Hidden initially) -->
+                    <div id="recording-ui" class="hidden absolute inset-0 bg-white z-30 flex items-center justify-between px-3 rounded-3xl overflow-hidden">
+                        <div class="flex items-center gap-2 text-red-500 font-bold text-xs animate-pulse">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></div> Recording...
+                        </div>
+                        <div class="flex items-center gap-1 h-5" id="recording-waves">
+                            <div class="rec-wave"></div><div class="rec-wave"></div><div class="rec-wave"></div><div class="rec-wave"></div><div class="rec-wave"></div>
+                        </div>
+                        <div id="recording-timer" class="text-gray-500 text-xs font-mono font-bold tracking-widest">0:00</div>
+                    </div>
+
+                    <!-- Games Attachment Button -->
+                    <div id="btn-plus-attachment" class="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center cursor-pointer text-[var(--theme-dark-blue)] hover:bg-blue-100 transition shrink-0 ml-1 relative active:scale-90" onclick="toggleAttachmentMenu(event)">
+                        <i class="fas fa-gamepad text-sm"></i>
+                    </div>
+
+                    <!-- Sticker/Magic Button -->
+                    <div id="btn-magic-voice" class="w-9 h-9 rounded-full bg-purple-50 flex items-center justify-center cursor-pointer text-purple-500 hover:bg-purple-100 transition shrink-0 ml-0.5 relative active:scale-90" onclick="toggleVoiceEffectMenu(event)">
+                        <i class="fas fa-grin-wink text-sm"></i>
+                    </div>
+                    
+                    <!-- Scheduled/Unbox Msg Timer Button -->
+                    <div id="btn-schedule-msg" class="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center cursor-pointer text-blue-500 hover:bg-blue-100 transition shrink-0 ml-0.5 relative active:scale-90" onclick="toggleScheduleMenu(event)">
+                        <i class="fas fa-clock text-sm"></i>
+                        <div id="schedule-badge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-[8px] font-black px-1.5 py-0.5 rounded-full border border-white"></div>
+                    </div>
+
+                    <!-- Gippy Sticker Button -->
+                    <div id="btn-gippy" class="w-9 h-9 rounded-full bg-pink-50 flex items-center justify-center cursor-pointer text-pink-500 hover:bg-pink-100 transition shrink-0 ml-0.5 relative active:scale-90" onclick="openGiphyModal()">
+                        <i class="fas fa-sticky-note text-sm"></i>
+                    </div>
+
+                    <input type="text" id="msg-input" placeholder="Message..." class="whatsapp-input-field ml-1 w-full font-medium text-[13px] placeholder-gray-400" oninput="toggleSendButton()">
+                    <input type="file" id="chat-attachment-upload" hidden="" accept="image/*,audio/*" onchange="handleChatAttachment(this)" multiple="">
+                    
+                    <!-- NEW Voice Note Mic Button (replaces Send when empty) -->
+                    <div id="inline-mic-btn" class="w-9 h-9 bg-gradient-to-br from-green-400 to-green-600 rounded-full items-center justify-center text-white shadow-md cursor-pointer shrink-0 mr-1 transition active:scale-90 flex z-40" onpointerdown="startVoiceRecord()" onpointerup="stopVoiceRecord()" onpointerleave="stopVoiceRecord()">
+                        <i class="fas fa-microphone text-[13px]"></i>
+                    </div>
+
+
+
+                    <!-- Send Button Inside Input (Hidden initially) -->
+                    <div id="inline-send-btn" class="hidden w-9 h-9 bg-gradient-to-br from-[var(--theme-dark-blue)] to-[#0077ff] rounded-full items-center justify-center text-white shadow-md cursor-pointer shrink-0 mr-1 transition active:scale-90 z-40" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane text-[11px] relative -left-0.5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Plans Screen -->
+    <div id="plans" class="screen pt-24 px-4 bg-gray-50 !pb-32">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-black text-gray-900 tracking-tight">Elite Plans <span class="text-[var(--theme-dark-blue)]">💎</span></h2>
+            <p class="text-gray-500 text-[10px] font-bold mt-1 uppercase tracking-widest">Activate your earning tier</p>
+        </div>
+        
+        <div class="bg-blue-50 border border-blue-100 rounded-3xl p-5 mb-8 flex items-start gap-4 shadow-sm mx-2">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-[var(--theme-dark-blue)] flex-shrink-0">
+                <i class="fas fa-shield-alt text-lg"></i>
+            </div>
+            <div>
+                <h4 class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Anti-Fraud Condition</h4>
+                <p class="text-[9px] text-gray-600 font-bold mt-1 leading-relaxed">
+                    Money is strictly credited ONLY if the receiver is active daily and scratches your full Cam. Self-chat or skipped cams yield ₹0.
+                </p>
+            </div>
+        </div>
+
+        <div id="plans-container" class="space-y-6 pb-10 px-2"></div>
+    </div>
+
+    <!-- 5. WALLET SCREEN -->
+    <div id="wallet" class="screen pt-24 px-6 bg-white !pb-32">
+        <div class="space-y-6">
+            <div class="wallet-visa-card p-8 text-white">
+                <div class="flex justify-between items-start mb-12">
+                    <div>
+                        <p class="text-[9px] font-black uppercase tracking-[3px] opacity-70 mb-1">Available Balance</p>
+                        <h2 class="text-4xl font-black tracking-tight drop-shadow-sm">₹<span id="wallet-bal">0.00</span></h2>
+                    </div>
+                    <div class="chip"></div>
+                </div>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <p class="text-[9px] font-mono opacity-60 mb-1 uppercase tracking-widest">Account Holder</p>
+                        <p class="text-sm font-black tracking-widest uppercase drop-shadow-sm" id="wallet-user-name-display">Loading...</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[9px] font-mono opacity-60 mb-1 uppercase tracking-widest">Member ID</p>
+                        <p class="text-xs font-bold font-mono" id="wallet-user-id">CAM-XXXX</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pending-withdraw-section" class="hidden bg-orange-50/50 p-4 rounded-[1.5rem] border border-orange-100 flex justify-between items-center shadow-sm transition-all duration-300">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-50 flex items-center justify-center text-lg"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <p class="text-[9px] font-black text-orange-500 uppercase tracking-widest">Pending Withdrawal</p>
+                        <p class="text-sm font-black text-orange-600 mt-0.5">₹<span id="pending-withdraw-amt">0.00</span></p>
+                    </div>
+                </div>
+                <span class="text-[8px] font-black bg-orange-200 text-orange-700 px-2 py-1 rounded shadow-sm tracking-wider uppercase">PROCESSING</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4" id="wallet-action-container">
+                <button id="btn-deposit-main" onclick="walletAction('Add')" class="add-money-btn w-full py-4 shadow-md flex flex-col items-center gap-1.5 active:scale-95 transition hover:shadow-lg">
+                    <i class="fas fa-plus-circle text-lg"></i>
+                    <span class="text-[11px]">Deposit</span>
+                </button>
+                <button id="btn-withdraw-main" onclick="walletAction('Withdraw')" class="withdraw-btn w-full py-4 shadow-md flex flex-col items-center gap-1.5 active:scale-95 transition hover:shadow-lg">
+                    <i class="fas fa-arrow-down-long text-lg"></i>
+                    <span class="text-[11px]">Withdraw</span>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Revenue Statistics</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="wallet-stat-box p-4">
+                        <p class="text-[8px] font-black text-gray-400 uppercase mb-1">Today's Earnings</p>
+                        <p class="text-xl font-black text-green-600">₹<span id="wallet-stat-daily">0.00</span></p>
+                    </div>
+                    <div class="wallet-stat-box p-4">
+                        <p class="text-[8px] font-black text-gray-400 uppercase mb-1">Total Referral</p>
+                        <p class="text-xl font-black text-[var(--theme-dark-blue)]">₹<span id="wallet-stat-ref">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-5 rounded-[2rem] border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Earning Graph</h3>
+                    <select id="wallet-graph-filter" class="text-[9px] bg-white border border-gray-200 rounded-lg px-2 py-1.5 outline-none font-bold text-gray-600 shadow-sm uppercase tracking-wider" onchange="renderWalletGraph(this.value)">
+                        <option value="weekly">7 Days</option>
+                        <option value="monthly">12 Weeks</option>
+                    </select>
+                </div>
+                <!-- Real-Time Animated Chart Container -->
+                <div class="bar-chart h-32 bg-white border border-gray-100 shadow-inner rounded-xl relative pt-4" id="wallet-graph">
+                    <!-- Bars Generated Dynamically via JS -->
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center ml-1 border-t border-gray-100 pt-4">
+                    <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Recent Activity</h3>
+                    <span id="wallet-view-all-btn" onclick="toggleWalletActivityLimit()" class="text-[9px] text-[var(--theme-dark-blue)] font-bold uppercase tracking-widest bg-blue-50 px-2 py-1 rounded-full cursor-pointer active:scale-95">View All</span>
+                </div>
+
+                <div class="flex gap-2 mb-2 overflow-x-auto scrollbar-hide py-1">
+                    <button class="txn-filter-btn active" onclick="filterTransactions('all')">All</button>
+                    <button class="txn-filter-btn" onclick="filterTransactions('credited')">Credited</button>
+                    <button class="txn-filter-btn" onclick="filterTransactions('debited')">Debited</button>
+                </div>
+
+                <div id="txn-history" class="space-y-2">
+                    <div class="text-center py-10 text-gray-400 text-xs italic bg-gray-50 rounded-2xl">No transactions recorded yet.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Profile Screen -->
+    <div id="profile" class="screen !p-0 bg-gray-50 pb-40">
+        <div class="relative min-h-screen">
+            <div class="absolute top-0 left-0 right-0 h-64 bg-gradient-to-br from-[#00b4ff] to-[#0077ff] rounded-b-[3rem] shadow-lg">
+                <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]"></div>
+            </div>
+            
+            <div class="relative z-10 pt-20 px-6 pb-24">
+                <h2 class="text-center text-white text-lg font-black mb-6 tracking-widest uppercase opacity-90" onclick="handleSecretProfileTap()">My Profile v1.3.4</h2>
+                
+                <div class="bg-white rounded-[2.5rem] shadow-xl p-6 border border-gray-100">
+                    <div class="flex flex-col items-center -mt-16">
+                        <div class="relative group cursor-pointer" onclick="handleDPClick()">
+                            <div id="profile-img-container" class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center text-[var(--theme-dark-blue)] text-4xl shadow-[0_10px_25px_rgba(0,0,0,0.15)] border-[4px] border-white relative overflow-hidden transition-transform group-active:scale-95"></div>
+                            <div class="absolute bottom-1 right-1 bg-green-500 w-5 h-5 rounded-full border-2 border-white z-10 shadow-sm" id="privacy-status-dot"></div>
+                            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-black text-white px-3 py-1 rounded-full flex items-center justify-center shadow-md border-2 border-white text-[9px] font-bold" onclick="event.stopPropagation(); document.getElementById('profile-upload').click();">
+                                <i class="fas fa-camera mr-1"></i> Edit
+                            </div>
+                        </div>
+                        <input type="file" id="profile-upload" hidden="" accept="image/*" onchange="handleProfileUpload(this)">
+
+                        <div class="text-center mt-5 flex flex-col items-center">
+                            <h3 class="text-2xl font-black text-gray-900 tracking-tight" id="profile-name">User</h3>
+                            <p class="text-xs text-[var(--theme-dark-blue)] font-bold tracking-widest uppercase mt-0.5 opacity-80" id="profile-id">@loading</p>
+                            <!-- Beautiful Live Plan Display -->
+                            <div id="profile-plan-badge" class="mt-2 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white text-[9px] font-black px-3 py-1 rounded-full shadow-md hidden flex items-center gap-1 border border-yellow-300/50">
+                                <i class="fas fa-crown"></i> <span id="profile-plan-name" class="tracking-widest">BASIC PLAN</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 w-full mt-6">
+                            <div class="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 shadow-sm">
+                                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Earnings</p>
+                                <p class="text-base font-black text-green-600">₹<span id="prof-total-earned">0.00</span></p>
+                            </div>
+                            <div class="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 shadow-sm">
+                                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Cams</p>
+                                <p class="text-base font-black text-[var(--theme-dark-blue)]" id="stat-total-snaps">0</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 shadow-sm">
+                                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Referrals</p>
+                                <p class="text-base font-black text-purple-600" id="total-referrals-count">0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="w-full mt-5">
+                             <button onclick="toggleEditProfile()" class="w-full py-3.5 rounded-xl btn-primary-theme font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition shadow-lg hover:shadow-xl">
+                                <i class="fas fa-pen text-xs"></i> Edit Identity
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 space-y-4">
+                    <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2 border-b border-gray-200 pb-1">Quick Actions</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div onclick="showScreen('chats')" class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 cursor-pointer active:scale-95 transition flex flex-col items-center text-center gap-2 hover:shadow-md">
+                            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-xl text-[var(--theme-dark-blue)]"><i class="fas fa-users"></i></div>
+                            <div>
+                                <p class="font-black text-xs text-gray-800">Friends</p>
+                                <p class="text-[8px] text-gray-400 uppercase font-bold">Manage List</p>
+                            </div>
+                        </div>
+                        <div onclick="showScreen('analytics-screen')" class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 cursor-pointer active:scale-95 transition flex flex-col items-center text-center gap-2 hover:shadow-md">
+                            <div class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center text-xl text-indigo-500"><i class="fas fa-chart-pie"></i></div>
+                            <div>
+                                <p class="font-black text-xs text-gray-800">Analytics</p>
+                                <p class="text-[8px] text-gray-400 uppercase font-bold">View Stats</p>
+                            </div>
+                        </div>
+                        <div onclick="showScreen('invite-reward-screen')" class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 cursor-pointer active:scale-95 transition flex flex-col items-center text-center gap-2 hover:shadow-md">
+                            <div class="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center text-xl text-orange-500"><i class="fas fa-gift"></i></div>
+                            <div>
+                                <p class="font-black text-xs text-gray-800">Rewards</p>
+                                <p class="text-[8px] text-gray-400 uppercase font-bold">Refer &amp; Earn</p>
+                            </div>
+                        </div>
+                        <div onclick="showScreen('blocked-users-screen')" class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 cursor-pointer active:scale-95 transition flex flex-col items-center text-center gap-2 hover:shadow-md">
+                            <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center text-xl text-red-500"><i class="fas fa-user-slash"></i></div>
+                            <div>
+                                <p class="font-black text-xs text-gray-800">Blocked</p>
+                                <p class="text-[8px] text-gray-400 uppercase font-bold">Manage Bans</p>
+                            </div>
+                        </div>
+                        <div onclick="openCloudStorage()" class="hidden bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 cursor-pointer active:scale-95 transition flex flex-col items-center text-center gap-2 hover:shadow-md" style="display: none !important;">
+                            <div class="w-12 h-12 bg-pink-50 rounded-full flex items-center justify-center text-xl text-pink-500"><i class="fas fa-images"></i></div>
+                            <div>
+                                <p class="font-black text-xs text-gray-800">Gallery</p>
+                                <p class="text-[8px] text-gray-400 uppercase font-bold">Private Vault</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-white rounded-[2rem] p-1 shadow-sm border border-gray-100 mb-32">
+                    <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-3xl transition active:scale-95" onclick="showScreen('v1-2-features-screen')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-[var(--theme-dark-blue)] flex items-center justify-center text-lg"><i class="fas fa-rocket"></i></div>
+                            <div>
+                                <span class="font-black text-[var(--theme-dark-blue)] block text-sm">What's New in v1.3.4 <span class="text-[7px] bg-red-500 text-white px-1.5 rounded ml-1 py-0.5 relative -top-0.5">LATEST</span></span>
+                                <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Explore powerful new features</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
+                    </div>
+
+                    <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-3xl transition active:scale-95 border-t border-gray-50" onclick="showScreen('app-settings')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-lg"><i class="fas fa-cog"></i></div>
+                            <div>
+                                <span class="font-bold text-gray-800 block text-sm">App Settings</span>
+                                <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Preferences &amp; Security</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="edit-profile-box" class="edit-popup-overlay">
+             <div class="edit-popup-content">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                        <h3 class="text-xl font-black text-gray-800">Update Profile</h3>
+                        <i class="fas fa-times text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full hover:bg-gray-100 transition active:scale-90" onclick="toggleEditProfile()"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-center mb-2">
+                            <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center text-blue-500 cursor-pointer border-2 border-dashed border-blue-200 relative overflow-hidden group hover:bg-gray-200 transition" onclick="document.getElementById('profile-upload').click()">
+                                <img id="edit-dp-preview" src="" class="w-full h-full object-cover hidden">
+                                <i id="edit-dp-icon" class="fas fa-camera text-2xl absolute group-hover:scale-110 transition"></i>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-3 mb-4">
+                            <button onclick="deleteProfilePic()" class="text-[9px] font-black text-red-500 uppercase tracking-widest bg-red-50 px-3 py-1.5 rounded-full border border-red-100 active:scale-95 transition"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
+                            <button onclick="selectDiceBearAvatar()" class="text-[9px] font-black text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100 active:scale-95 transition"><i class="fas fa-dice mr-1"></i> Random</button>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 ml-1 uppercase tracking-widest">New Username</label>
+                            <div class="relative mt-1">
+                                <input type="text" id="edit-username" class="w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-blue-400 focus:bg-white text-sm font-bold transition" placeholder="Choose a cool name..." oninput="checkUsernameEdit(this.value)">
+                                <i class="fas fa-check-circle absolute right-4 top-1/2 -translate-y-1/2 text-gray-200" id="edit-check-icon"></i>
+                            </div>
+                            <p id="edit-user-msg" class="text-[9px] ml-2 mt-1 h-3 font-bold uppercase"></p>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 ml-1 uppercase tracking-widest">Profile Bio &amp; Links</label>
+                            <textarea id="edit-bio" class="w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-blue-400 focus:bg-white text-xs font-medium mt-1 transition resize-none" rows="3" placeholder="Tell about yourself, or drop your web links..."></textarea>
+                        </div>
+
+                        <button id="btn-save-profile" onclick="saveNewProfile()" class="w-full btn-primary-theme py-4 rounded-xl font-bold text-sm shadow-md active:scale-95 transition mt-2 hover:shadow-lg">
+                            Update Identity
+                        </button>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- Payment Details Popup Settings -->
+    <div id="payment-settings-modal" class="edit-popup-overlay">
+         <div class="edit-popup-content p-6">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                <h3 class="text-xl font-black text-gray-800">Payment Details</h3>
+                <i class="fas fa-times text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full hover:bg-gray-100 transition active:scale-90" onclick="document.getElementById('payment-settings-modal').style.display='none'"></i>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] font-bold text-gray-400 ml-1 uppercase tracking-widest">Default UPI ID</label>
+                    <input type="text" id="set-upi-id" class="w-full p-4 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-blue-400 focus:bg-white text-sm font-bold mt-1 transition" placeholder="yourupi@bank">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-gray-400 ml-1 uppercase tracking-widest">Default Receiving QR</label>
+                    <button onclick="document.getElementById('set-qr-upload').click()" class="w-full mt-1 bg-gray-50 p-4 rounded-xl border-2 border-dashed border-gray-200 text-xs font-bold text-gray-500 flex items-center justify-center gap-2 hover:bg-gray-100 transition">
+                        <i class="fas fa-qrcode"></i>
+                        <span id="set-qr-name">Select QR Image</span>
+                     </button>
+                     <input type="file" id="set-qr-upload" hidden="" accept="image/*" onchange="handleSetQR(this)">
+                </div>
+                <button onclick="savePaymentDetails()" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-bold text-sm shadow-[0_4px_15px_rgba(34,197,94,0.3)] active:scale-95 transition mt-4">
+                    Save Details
+                </button>
+            </div>
+         </div>
+    </div>
+
+    <!-- INVITE & REWARD SCREEN -->
+    <div id="invite-reward-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="space-y-6">
+            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm flex flex-col items-center text-center overflow-hidden relative border border-gray-100">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-50 rounded-full opacity-50 blur-xl"></div>
+                <div class="w-16 h-16 bg-gradient-to-br from-[#00b4ff] to-indigo-600 rounded-[1.2rem] flex items-center justify-center text-white text-2xl shadow-lg mb-5 rotate-3">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3 class="text-2xl font-black tracking-tight text-gray-800">Invite &amp; Earn Big</h3>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest mt-2">Earn 10% of your friend's cam income</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                 <div class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-50">
+                    <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Total Earned</p>
+                    <p class="text-lg font-black text-[var(--theme-dark-blue)] mt-0.5">₹<span id="ref-dash-total">0.00</span></p>
+                 </div>
+                 <div class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-50">
+                    <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Active Referrals</p>
+                    <p class="text-lg font-black text-gray-800 mt-0.5"><span id="ref-dash-count">0</span> Users</p>
+                 </div>
+                 <div class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-50">
+                    <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Pending Payouts</p>
+                    <p class="text-lg font-black text-orange-500 mt-0.5">₹<span id="ref-dash-pending">0.00</span></p>
+                 </div>
+                 <div class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-50">
+                    <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Reward Limit</p>
+                    <p class="text-lg font-black text-green-600 mt-0.5">₹<span id="ref-dash-limit">0.00</span></p>
+                 </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest text-center mb-3">Your Unique Invite Code</p>
+                <div class="flex items-center gap-2">
+                    <div id="referral-code-display" class="flex-1 bg-gray-50 border border-gray-200 p-4 rounded-xl text-center font-mono font-black text-lg tracking-widest text-[var(--theme-dark-blue)] uppercase shadow-inner">
+                        XXXXXX
+                    </div>
+                    <button onclick="copyReferralCode()" class="w-14 h-14 rounded-xl bg-blue-50 hover:bg-blue-100 text-[var(--theme-dark-blue)] flex items-center justify-center active:scale-90 transition shadow-sm">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <button onclick="shareReferral()" class="w-full bg-[#25D366] hover:bg-[#1DA851] text-white py-4 rounded-xl font-black text-[11px] tracking-widest shadow-[0_4px_15px_rgba(37,211,102,0.3)] mt-4 flex items-center justify-center gap-2 active:scale-95 transition uppercase">
+                    <i class="fab fa-whatsapp text-sm"></i> Share on WhatsApp
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-5">
+                    <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Reward Progress</h4>
+                    <span class="text-[8px] font-black px-2 py-1 bg-blue-50 text-blue-600 rounded-full tracking-widest uppercase border border-blue-100" id="invite-active-plan">BASIC PLAN</span>
+                </div>
+
+                <div class="reward-progress-bar mb-2">
+                    <div id="reward-progress-fill" class="reward-progress-fill"></div>
+                </div>
+                
+                <div class="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                    <span class="text-[var(--theme-dark-blue)]">₹<span id="invite-current-val">0.00</span> Earned</span>
+                    <span class="text-gray-400">Max ₹<span id="invite-limit-val">0</span></span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-gray-100">
+                    <div>
+                        <p class="text-[8px] text-gray-400 font-bold uppercase tracking-widest mb-0.5">Lifetime Revenue</p>
+                        <p class="text-lg font-black text-gray-800">₹<span id="invite-total-revenue">0.00</span></p>
+                    </div>
+                    <div>
+                        <p class="text-[8px] text-gray-400 font-bold uppercase tracking-widest mb-0.5">Potential Remaining</p>
+                        <p class="text-lg font-black text-green-500">₹<span id="invite-potential-val">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                 <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4 border-b border-gray-100 pb-2">Recent Commissions</h4>
+                 <div id="referral-history-list" class="space-y-3">
+                      <p class="text-center text-[10px] text-gray-400 italic">Scanning referral logs...</p>
+                 </div>
+            </div>
+
+            <div class="px-2 space-y-4 pb-10">
+                <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">How it works</h4>
+                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-50">
+                    <div class="refer-step-circle shrink-0">1</div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">Share your unique code</p>
+                        <p class="text-[9px] text-gray-500 font-medium mt-0.5">Send your referral link or code to your friends and family.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-50">
+                    <div class="refer-step-circle shrink-0">2</div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">They join &amp; upgrade</p>
+                        <p class="text-[9px] text-gray-500 font-medium mt-0.5">When they sign up and activate their first plan, they become your referral.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-50">
+                    <div class="refer-step-circle shrink-0">3</div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">Enjoy 10% lifetime bonus</p>
+                        <p class="text-[9px] text-gray-500 font-medium mt-0.5">You receive 10% of every rupee they earn from cams, credited instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP ANALYTICS SCREEN -->
+    <div id="analytics-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="space-y-6">
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-2">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Income Breakdown</p>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-[8px] font-black text-green-600 uppercase tracking-widest">Real-time</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 bg-blue-50/50 border border-blue-50 rounded-2xl">
+                        <p class="text-[8px] text-[var(--theme-dark-blue)] font-bold uppercase tracking-widest">Referral</p>
+                        <p class="text-lg font-black mt-0.5">₹<span id="ana-stat-ref">0.00</span></p>
+                    </div>
+                    <div class="p-4 bg-green-50/50 border border-green-50 rounded-2xl">
+                        <p class="text-[8px] text-green-600 font-bold uppercase tracking-widest">Today's Cam Bonus</p>
+                        <p class="text-lg font-black mt-0.5">₹<span id="ana-stat-snap">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-5">
+                    <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest">7-Day Performance</h4>
+                    <div class="px-2 py-1 bg-green-50 border border-green-100 text-green-600 text-[8px] font-black rounded-full tracking-widest uppercase shadow-sm">GROWTH: <span id="ana-weekly-growth-2">+0%</span></div>
+                </div>
+                <div class="bar-chart h-32" id="ana-screen-graph">
+                    <!-- Matches Wallet Graph Layout dynamically via JS if needed -->
+                    <div class="bar bg-blue-200" style="height: 30%"></div>
+                    <div class="bar bg-blue-300" style="height: 50%"></div>
+                    <div class="bar bg-blue-400" style="height: 40%"></div>
+                    <div class="bar bg-blue-500" style="height: 70%"></div>
+                    <div class="bar bg-blue-400" style="height: 55%"></div>
+                    <div class="bar bg-blue-600" style="height: 90%"></div>
+                    <div class="bar bg-blue-500" style="height: 75%"></div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4 border-b border-gray-100 pb-2">Network Activity Pulse</p>
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                        <p class="text-[8px] text-gray-400 font-bold uppercase">Live Users</p>
+                        <p class="text-lg font-black text-gray-800" id="ana-live-users">--</p>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                        <p class="text-[8px] text-gray-400 font-bold uppercase">Server Status</p>
+                        <p class="text-[10px] font-black text-green-500 mt-1 uppercase tracking-tight">Optimal <i class="fas fa-bolt"></i></p>
+                    </div>
+                </div>
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4 border-b border-gray-100 pb-2">Usage Statistics</p>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl border border-gray-100">
+                        <span class="text-xs font-bold text-gray-600">Total Cams Processed</span>
+                        <span class="text-sm font-black text-[var(--theme-dark-blue)]" id="ana-stat-total-snaps">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP SETTINGS SCREEN -->
+    <div id="app-settings" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="space-y-6">
+            <div>
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4 mb-2">Account Management</p>
+                <div class="bg-white rounded-[2rem] p-3 shadow-sm border border-gray-100 space-y-1">
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95" onclick="toggleEditProfile()">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center"><i class="fas fa-user-circle"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Edit Profile Info</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+                    </div>
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95 border-t border-gray-50" onclick="document.getElementById('payment-settings-modal').style.display='flex'">
+                         <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-green-50 text-green-500 flex items-center justify-center"><i class="fas fa-qrcode"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Payment Details (UPI/QR)</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+                    </div>
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95 border-t border-gray-50" onclick="showScreen('blocked-users-screen')">
+                         <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-red-50 text-red-500 flex items-center justify-center"><i class="fas fa-user-slash"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Blocked Users</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+                    </div>
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95 border-t border-gray-50" onclick="showScreen('change-password-screen')">
+                         <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-gray-100 text-gray-500 flex items-center justify-center"><i class="fas fa-key text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Change Password</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+                    </div>
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center"><i class="fas fa-lock text-xs"></i></div>
+                            <div>
+                                <span class="font-bold text-xs text-gray-700 block">Private Profile</span>
+                                <span class="text-[8px] font-bold text-gray-400 uppercase">Hide from Search</span>
+                            </div>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="privacy-toggle" onchange="updatePrivacy(this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4 mb-2">Notification Preferences</p>
+                <div class="bg-white rounded-[2rem] p-3 shadow-sm border border-gray-100 space-y-1">
+                    <div class="p-3 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-blue-50 text-[var(--theme-dark-blue)] flex items-center justify-center"><i class="fas fa-comment-dots text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">User Messages</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-messages-toggle" checked="" onchange="updateNotificationSetting('messages', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-500 flex items-center justify-center"><i class="fas fa-users text-xs"></i></div>
+                            <div>
+                                <span class="font-bold text-xs text-gray-700 block">Broadcast Typing</span>
+                                <span class="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-0.5 block">Let friends see when you chat</span>
+                            </div>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-chat-activity-toggle" onchange="updateNotificationSetting('show_chat_activity', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <!-- Enhanced Send Sound Setting -->
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-500 flex items-center justify-center"><i class="fas fa-volume-up text-xs"></i></div>
+                            <div>
+                                <span class="font-bold text-xs text-gray-700 block">Send Sound</span>
+                                <span class="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-0.5 block">Choose your tone</span>
+                            </div>
+                        </div>
+                        <select id="send-sound-select" class="bg-gray-50 border border-gray-200 text-[10px] font-bold rounded-lg px-2 py-1 outline-none text-[var(--theme-dark-blue)] shadow-sm uppercase tracking-wide cursor-pointer" onchange="updateNotificationSetting('send_sound_type', this.value); playCustomSound(this.value)">
+                            <option value="pop">Pop (Default)</option>
+                            <option value="chime">Chime</option>
+                            <option value="blip">Blip</option>
+                            <option value="off">Mute</option>
+                        </select>
+                    </div>
+
+                    <!-- Enhanced Receive Sound Setting -->
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-500 flex items-center justify-center"><i class="fas fa-bell text-xs"></i></div>
+                            <span class="font-boldtext-xs text-gray-700">Receive Sound</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-recv-sound-toggle" checked="" onchange="updateNotificationSetting('receive_sound', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-yellow-50 text-yellow-500 flex items-center justify-center"><i class="fas fa-bullhorn text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Admin Updates</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-admin-toggle" checked="" onchange="updateNotificationSetting('admin_updates', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50 hidden">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center"><i class="fas fa-camera text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Photo Approvals</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-photo-toggle" checked="" onchange="updateNotificationSetting('photo_approved', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-green-50 text-green-500 flex items-center justify-center"><i class="fas fa-check-circle text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Payment Success</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-payment-toggle" checked="" onchange="updateNotificationSetting('payment_success', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                    <div class="p-3 flex items-center justify-between border-t border-gray-50 hidden">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-red-50 text-red-500 flex items-center justify-center"><i class="fas fa-heart text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Likes &amp; Reactions</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-likes-toggle" checked="" onchange="updateNotificationSetting('likes', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                     <div class="p-3 flex items-center justify-between border-t border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-500 flex items-center-justify-center"><i class="fas fa-university text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Withdrawals</span>
+                        </div>
+                        <label class="switch transform scale-90 m-0">
+                            <input type="checkbox" id="notif-withdraw-toggle" checked="" onchange="updateNotificationSetting('withdrawals', this.checked)">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4 mb-2">Help &amp; Legal</p>
+                <div class="bg-white rounded-[2rem] p-3 shadow-sm border border-gray-100 space-y-1">
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95" onclick="showPolicy('about')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fas fa-info-circle text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">About CamCash</span>
+                        </div>
+                    </div>
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95 border-t border-gray-50" onclick="showPolicy('privacy')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fas fa-shield-alt text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Privacy Policy</span>
+                        </div>
+                    </div>
+                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 rounded-2xl transition active:scale-95 border-t border-gray-50" onclick="openReportModule()">
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center"><i class="fas fa-bug text-xs"></i></div>
+                            <span class="font-bold text-xs text-gray-700">Report a Problem</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 px-2">
+                <button onclick="window.originalAlert('Request for account deletion sent.')" class="w-full mt-2 text-gray-400 text-[10px] underline font-bold py-2 uppercase tracking-widest active:scale-95 transition">
+                    Delete Account Permanently
+                </button>
+                <p class="text-center text-[9px] text-gray-400 mt-6 font-mono opacity-60">CamCash Pro v1.3.4-Stable<br>© 2024 CamCash Inc.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOCKED USERS SCREEN -->
+    <div id="blocked-users-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4 mb-2">Restricted Accounts</p>
+        <div class="bg-white rounded-[2rem] p-4 shadow-sm border border-gray-100 min-h-[50vh]" id="blocked-users-list">
+            <div class="text-center py-10 text-gray-400 font-bold text-xs italic">No blocked users.</div>
+        </div>
+    </div>
+
+    <!-- NEW v1.1.2 FEATURES SCREEN -->
+    
+
+    <div id="v1-2-features-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-6 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-50 rounded-full opacity-50 blur-xl"></div>
+            <h2 class="text-3xl font-black text-gray-800 tracking-tight leading-tight relative z-10">What's New in <br><span class="text-blue-600">Version 1.3.4</span> 🚀</h2>
+            <p class="text-[9px] text-gray-500 font-bold uppercase tracking-widest border-b border-gray-100 pb-3 relative z-10">Clear Chat & Live Games Update</p>
+            
+            <ul class="space-y-5 relative z-10">
+                <li class="flex items-start gap-4 bg-blue-50 p-3 rounded-2xl border border-blue-100">
+                    <div class="w-10 h-10 bg-blue-500 text-white rounded-xl flex items-center justify-center text-lg shadow-sm shrink-0"><i class="fas fa-broom"></i></div>
+                    <div>
+                        <p class="font-black text-xs text-blue-900 tracking-tight">Global Clear Chat</p>
+                        <p class="text-[9px] text-blue-600 font-bold mt-1 uppercase">Power Feature!</p>
+                        <p class="text-[9px] text-gray-500 font-medium mt-1">Clear your entire conversation from both sides forever. A very powerful privacy feature for all users.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-4 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-lg shadow-sm shrink-0"><i class="fas fa-gamepad"></i></div>
+                    <div>
+                        <p class="font-black text-xs text-gray-800 tracking-tight">Play with Friends</p>
+                        <p class="text-[9px] text-gray-500 font-medium mt-1">New Bingo 1-25, Rock Paper Scissors, and Tic-Tac-Toe are now faster and more interactive!</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-4 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-lg shadow-sm shrink-0"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <p class="font-black text-xs text-gray-800 tracking-tight">Anti-Fraud Optimizations</p>
+                        <p class="text-[9px] text-gray-500 font-medium mt-1">Enhanced security checks for device fingerprinting and VPN detection to keep your earnings safe.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- REPORT SCREEN -->
+    <div id="report-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="full-report-module shadow-sm border border-gray-100">
+            <h3 class="text-xl font-black mb-2 text-gray-800">Report Issue</h3>
+            <p class="text-[10px] text-gray-400 mb-6 font-medium">Aapki complaint humari priority hai. Please detail batayein.</p>
+            <select id="report-type" class="w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 mb-4 font-bold text-xs outline-none focus:border-blue-400">
+                <option>Payment Issue</option>
+                <option>Technical Glitch</option>
+                <option>Account Ban</option>
+                <option>Others</option>
+            </select>
+            <textarea id="report-text" class="w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 h-32 mb-5 outline-none font-medium text-xs focus:border-blue-400 resize-none" placeholder="Describe the problem..."></textarea>
+            <button onclick="submitReport()" class="w-full py-4 bg-red-500 text-white font-black text-xs tracking-widest uppercase rounded-xl shadow-md active:scale-95 transition hover:bg-red-600">SUBMIT REPORT</button>
+        </div>
+    </div>
+
+    <!-- CHANGE PASSWORD SCREEN -->
+    <div id="change-password-screen" class="screen pt-24 px-6 bg-gray-50 !pb-32">
+        <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
+            <div>
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Current Password</label>
+                <input type="password" id="old-pass" class="w-full p-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-blue-400 outline-none text-sm font-bold mt-1 transition" placeholder="Enter old password">
+            </div>
+            <div>
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">New Password</label>
+<input type="password" id="new-pass" class="w-full p-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-blue-400 outline-none text-sm font-bold mt-1 transition" placeholder="Min 6 characters">
+            </div>
+            <div>
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Confirm Password</label>
+                <input type="password" id="conf-pass" class="w-full p-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-blue-400 outline-none text-sm font-bold mt-1 transition" placeholder="Repeat new password">
+            </div>
+            
+            <button onclick="handleUpdatePassword()" class="w-full btn-primary-theme py-4 rounded-xl font-black text-xs tracking-widest uppercase shadow-md active:scale-95 transition mt-4 hover:shadow-lg">
+                Update Password
+            </button>
+            
+            <div class="text-center pt-2">
+                <button onclick="requestPasswordHelp()" class="text-[10px] text-[var(--theme-dark-blue)] font-bold underline mt-2 uppercase tracking-widest active:scale-95 transition">Forgot old password? Contact Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Confirm Modal -->
+    <div id="plan-confirm-modal" class="edit-popup-overlay">
+        <div class="edit-popup-content p-6">
+            <h3 class="text-xl font-black mb-2 text-gray-800">Upgrade Request</h3>
+            <p id="plan-confirm-desc" class="text-[10px] font-bold text-gray-500 mb-6 uppercase tracking-widest">Instructions load...</p>
+            <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-100 mb-6">
+                <h4 class="text-[9px] font-black uppercase tracking-widest text-blue-600 mb-2">Strict Instructions:</h4>
+                <ul class="text-[9px] space-y-1.5 text-gray-600 font-bold uppercase tracking-wide">
+                    <li>• Once upgraded, you cannot switch plans for 30 days.</li>
+                    <li>• Ensure you have minimum balance for activation.</li>
+                    <li>• Golden Badge will be displayed in your header.</li>
+                </ul>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="document.getElementById('plan-confirm-modal').style.display='none'" class="flex-1 py-3.5 text-xs font-black uppercase tracking-widest bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition active:scale-95">Cancel</button>
+                <button id="btn-confirm-upgrade" class="flex-1 py-3.5 text-xs font-black uppercase tracking-widest btn-primary-theme rounded-xl shadow-md hover:shadow-lg transition active:scale-95">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Details Modal -->
+    <div id="plan-details-modal" class="edit-popup-overlay">
+        <div class="edit-popup-content p-6">
+            <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-400 to-yellow-600 text-white flex items-center justify-center text-xl shadow-md"><i class="fas fa-crown"></i></div>
+                <div>
+                    <h3 class="text-xl font-black text-gray-800 tracking-tight" id="det-plan-name">Elite Gold</h3>
+                    <p class="text-[9px] text-gray-400 font-black uppercase tracking-widest mt-0.5">Active Privilege</p>
+                </div>
+            </div>
+            <div class="space-y-2.5 mb-6">
+                <div class="flex justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
+                    <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Days Active</span>
+                    <span class="text-xs font-black text-gray-800" id="det-days">0 Days</span>
+                </div>
+                <div class="flex justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
+                    <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Daily Cams Sent</span>
+                    <span class="text-xs font-black text-[var(--theme-dark-blue)]" id="det-snaps-daily">0 / 0</span>
+                </div>
+                <div class="flex justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
+                    <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Total Earnings</span>
+                    <span class="text-xs font-black text-green-500">₹<span id="det-earn">0.00</span></span>
+                </div>
+                 <div class="flex justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
+                    <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Recovery Limit</span>
+                    <span class="text-xs font-black text-gray-800" id="det-cap">₹0</span>
+                </div>
+            </div>
+            <button onclick="document.getElementById('plan-details-modal').style.display='none'" class="w-full py-4 bg-gray-900 hover:bg-black transition active:scale-95 text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-md">Close</button>
+        </div>
+    </div>
+
+    <!-- Cloud Storage Modal -->
+    <div id="cloud-storage-modal" class="fixed inset-0 z-[200] bg-white hidden flex-col">
+        <div class="p-6 pt-12 border-b border-gray-100 flex items-center justify-between bg-white/90 backdrop-blur sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+               <i class="fas fa-times text-xl cursor-pointer p-2 bg-gray-50 rounded-full active:scale-90 transition" onclick="document.getElementById('cloud-storage-modal').classList.add('hidden')"></i>
+               <h2 class="text-xl font-black text-gray-800 tracking-tight">Cam Gallery <i class="fas fa-images text-[var(--theme-dark-blue)] ml-1"></i></h2>
+            </div>
+            <div class="text-[9px] bg-blue-50 text-[var(--theme-dark-blue)] px-3 py-1.5 rounded-full font-black uppercase tracking-widest">Timeline</div>
+        </div>
+        <div class="p-4 flex-1 overflow-y-auto bg-gray-50">
+            <div id="cloud-gallery-grid" class="flex flex-col gap-6"></div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="fixed inset-0 z-[200] bg-white hidden flex-col transition-all">
+        <div class="p-4 pt-10 border-b border-gray-100 flex items-center gap-3 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-sm">
+            <i class="fas fa-arrow-left text-lg cursor-pointer text-gray-600 p-2 active:scale-90 transition" onclick="closeSearchModal()"></i>
+            <div class="flex-1 relative">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input type="text" id="search-input" class="w-full bg-gray-100 border border-gray-200 p-3.5 pl-10 pr-10 rounded-xl outline-none text-sm font-semibold focus:border-blue-400 focus:bg-white transition" placeholder="Search people, usernames..." oninput="handleSearch(this.value)">
+                <i id="search-clear-btn" class="fas fa-times-circle absolute right-4 top-1/2 -translate-y-1/2 text-gray-300 hidden cursor-pointer hover:text-gray-500" onclick="clearSearch()"></i>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto bg-gray-50">
+            <div class="flex gap-2.5 overflow-x-auto p-4 scrollbar-hide bg-white border-b border-gray-100">
+                <div class="search-pill active">All Results</div>
+                <div class="search-pill">Nearby</div>
+                <div class="search-pill">Creators</div>
+                <div class="search-pill">Verified</div>
+            </div>
+
+            <div id="search-results-section" class="px-4 mt-4 pb-20">
+                <h3 id="search-header-text" class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 ml-1">Discover Users</h3>
+                <div id="community-list" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Policy Modal -->
+    <div id="policy-modal" class="fixed inset-0 z-[2000] bg-white hidden flex-col">
+        <div class="p-6 pt-10 border-b border-gray-100 flex items-center gap-4 sticky top-0 bg-white/95 backdrop-blur z-10 shadow-sm">
+            <i class="fas fa-times text-xl cursor-pointer p-2 bg-gray-50 rounded-full active:scale-90 transition" onclick="document.getElementById('policy-modal').classList.add('hidden')"></i>
+            <h2 id="policy-title" class="text-xl font-black text-gray-800 tracking-tight">Legal Info</h2>
+        </div>
+        <div id="policy-body" class="p-6 overflow-y-auto policy-content bg-gray-50 flex-1"></div>
+    </div>
+
+    <!-- Withdrawal Popup -->
+    <div id="withdraw-modal" class="fixed inset-0 z-[3000] bg-black/70 backdrop-blur-md hidden flex items-center justify-center p-6 transition-opacity">
+        <div class="bg-white w-full max-w-sm rounded-[2rem] p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                <h3 class="text-xl font-black text-gray-800">Withdraw Money</h3>
+                <i class="fas fa-times text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full hover:bg-gray-100 transition active:scale-90" onclick="closeWithdrawModal()"></i>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Amount to Withdraw</label>
+                    <input type="number" id="withdraw-amt-input" class="w-full p-4 rounded-xl bg-gray-50 outline-none border border-gray-200 focus:border-blue-400 focus:bg-white font-bold transition mt-1" placeholder="Min ₹300">
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Your UPI ID</label>
+                    <input type="text" id="withdraw-upi-input" class="w-full p-4 rounded-xl bg-gray-50 outline-none border border-gray-200 focus:border-blue-400 focus:bg-white font-bold transition mt-1" placeholder="yourupi@bank">
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Upload Receive QR (Optional)</label>
+                    <div class="relative mt-1">
+                         <button onclick="document.getElementById('withdraw-qr-upload').click()" class="w-full bg-gray-50 p-4 rounded-xl border-2 border-dashed border-gray-200 text-xs font-bold text-gray-500 flex items-center justify-center gap-2 hover:bg-gray-100 transition">
+                            <i class="fas fa-qrcode"></i>
+                            <span id="withdraw-qr-name">Select QR Image</span>
+                         </button>
+                         <input type="file" id="withdraw-qr-upload" hidden="" accept="image/*" onchange="handleWithdrawQR(this)">
+                    </div>
+                </div>
+                
+                <div id="withdraw-face-section" class="bg-blue-50/50 p-4 rounded-2xl border border-blue-100">
+                    <label class="text-[10px] font-black text-[var(--theme-dark-blue)] uppercase tracking-widest">Live Video Verification 🎥</label>
+                    <p class="text-[9px] text-gray-500 font-bold uppercase mt-1">Anti-Bot Check Mandatory</p>
+                    <p id="withdraw-instruction" class="text-center font-black text-red-500 text-sm mt-3 hidden"></p>
+                    <div class="mt-3 relative w-full h-40 bg-black rounded-xl overflow-hidden flex items-center justify-center shadow-inner border border-black/10">
+                        <div id="withdraw-recording-timer" class="absolute top-2 right-2 bg-red-600 text-white px-3 py-1 rounded-full text-[10px] font-bold hidden z-20 shadow-md animate-pulse">Recording... 3s</div>
+                        
+                        <video id="withdraw-video-preview" autoplay="" playsinline="" muted="" class="w-full h-full object-cover hidden"></video>
+                        <video id="withdraw-video-result" class="w-full h-full object-cover hidden" controls="" playsinline=""></video>
+                        
+                        <button id="btn-start-withdraw-cam" onclick="startWithdrawCamera()" class="absolute bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white font-bold text-xs z-10 hover:bg-white/30 transition shadow-lg border border-white/30"><i class="fas fa-video mr-1"></i> Open Camera</button>
+                        <button id="btn-capture-withdraw-selfie" onclick="startWithdrawVideoRecording()" class="absolute bottom-3 btn-primary-theme px-5 py-2.5 rounded-full font-bold text-xs hidden shadow-xl z-10 active:scale-95 transition tracking-wide"><i class="fas fa-record-vinyl text-red-500 mr-1"></i> Record Action</button>
+                    </div>
+                </div>
+
+                <button onclick="submitWithdrawRequest()" id="btn-submit-withdraw" class="w-full btn-primary-theme py-4 rounded-xl font-black text-xs uppercase tracking-widest shadow-lg active:scale-95 transition hover:shadow-xl mt-2">
+                    Submit to Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Popup -->
+    <div id="deposit-modal" class="fixed inset-0 z-[3000] bg-black/70 backdrop-blur-md hidden flex items-center justify-center p-6 transition-opacity">
+        <div class="bg-white w-full max-w-sm rounded-[2rem] p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                <h3 class="text-xl font-black text-gray-800">Add Money</h3>
+                <i class="fas fa-times text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full hover:bg-gray-100 transition active:scale-90" onclick="closeDepositModal()"></i>
+            </div>
+            <div class="space-y-5">
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Enter Amount (₹)</label>
+                    <input type="number" id="deposit-amt-input" class="w-full p-4 rounded-xl bg-gray-50 outline-none border border-gray-200 focus:border-blue-400 focus:bg-white font-bold transition mt-1" placeholder="Enter Amount">
+                </div>
+                <div class="bg-blue-50/50 p-5 rounded-2xl text-center border border-blue-100">
+                    <p class="text-[10px] font-black text-[var(--theme-dark-blue)] uppercase tracking-widest mb-3">Scan Admin QR to Pay</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=upi://pay?pa=camcash_admin@upi&amp;pn=CamCashAdmin&amp;mc=0000&amp;tid=unique_id&amp;tr=unique_ref&amp;am=0.00&amp;cu=INR" class="mx-auto w-36 h-36 rounded-xl shadow-sm mb-3 border-4 border-white" alt="Admin UPI QR">
+                    <p class="text-[9px] text-gray-600 font-bold tracking-widest uppercase bg-white py-1 px-3 rounded-full inline-block border border-gray-100">camcash_admin@upi</p>
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Upload Payment Screenshot</label>
+                    <div class="relative mt-1">
+                         <button onclick="document.getElementById('deposit-screenshot').click()" class="w-full bg-gray-50 p-4 rounded-xl border-2 border-dashed border-gray-200 text-xs font-bold text-gray-500 flex items-center justify-center gap-2 hover:bg-gray-100 transition">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="screenshot-name">Select Screenshot</span>
+                         </button>
+                         <input type="file" id="deposit-screenshot" hidden="" accept="image/*" onchange="handleDepositScreenshot(this)">
+                    </div>
+                </div>
+                <button onclick="submitDepositRequest()" id="btn-submit-deposit" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-black text-xs uppercase tracking-widest shadow-[0_4px_15px_rgba(34,197,94,0.3)] active:scale-95 transition">
+                    Submit For Approval
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDITOR / PREVIEW SCREEN -->
+    <div id="preview-screen" class="fixed inset-0 z-[5000] bg-black hidden flex-col">
+        <div class="preview-top-bar absolute top-0 left-0 right-0 p-6 pt-10 flex justify-between items-start z-50 text-white">
+             <i class="fas fa-chevron-left text-2xl drop-shadow-md cursor-pointer bg-black/40 backdrop-blur w-10 h-10 flex items-center justify-center rounded-full active:scale-90 transition border border-white/20" onclick="closePreview()"></i>
+             <div class="flex flex-col gap-5">
+                 <div class="insta-tool-btn" onclick="toggleDrawMode()"><div><i class="fas fa-paint-brush"></i></div>Draw</div>
+                 <div class="insta-tool-btn" onclick="document.getElementById('filter-bar-preview').classList.toggle('hidden')"><div><i class="fas fa-magic"></i></div>Effects</div>
+                 <div class="insta-tool-btn" onclick="initCropMode()"><div><i class="fas fa-crop-simple"></i></div>Crop</div>
+                 <div class="insta-tool-btn" onclick="addTextOverlay()"><div><i class="fas fa-font"></i></div>Text</div>
+                 <div class="insta-tool-btn hidden" id="btn-rotate-crop" onclick="cropperInstance.rotate(90)"><div><i class="fas fa-rotate-right"></i></div>Rotate</div>
+                 <div class="insta-tool-btn hidden" id="btn-apply-crop" onclick="applyCrop()"><div class="bg-green-500/80"><i class="fas fa-check"></i></div>Apply</div>
+             </div>
+        </div>
+
+        <div class="relative flex-1 bg-[#111] flex items-center justify-center overflow-hidden" id="editor-container">
+            <div id="media-wrapper" class="w-full h-full flex items-center justify-center relative shadow-2xl">
+                <img id="captured-img" class="max-w-full max-h-full object-contain transition-all duration-300">
+                <video id="captured-video" class="max-w-full max-h-full object-contain hidden" loops="" controls="" playsinline=""></video>
+                <canvas id="draw-canvas" class="absolute inset-0 z-[55] hidden touch-none w-full h-full object-contain"></canvas>
+            </div>
+            <div id="text-overlay-container" class="absolute inset-0 z-[58] pointer-events-none"></div>
+            
+            <div id="draw-color-picker" class="hidden absolute top-24 right-6 flex-col items-center gap-3 z-[60] bg-black/40 backdrop-blur-md p-3 rounded-full border border-white/10 shadow-xl">
+                <div class="w-7 h-7 rounded-full bg-red-500 border-2 border-white cursor-pointer shadow-md hover:scale-110 transition" onclick="setDrawColor('#ef4444')"></div>
+                <div class="w-7 h-7 rounded-full bg-blue-500 border-2 border-white cursor-pointer shadow-md hover:scale-110 transition" onclick="setDrawColor('#3b82f6')"></div>
+                <div class="w-7 h-7 rounded-full bg-green-500 border-2 border-white cursor-pointer shadow-md hover:scale-110 transition" onclick="setDrawColor('#22c55e')"></div>
+                <div class="w-7 h-7 rounded-full bg-yellow-400 border-2 border-white cursor-pointer shadow-md hover:scale-110 transition" onclick="setDrawColor('#facc15')"></div>
+                <div class="w-7 h-7 rounded-full bg-black border-2 border-white cursor-pointer shadow-md hover:scale-110 transition" onclick="setDrawColor('#000000')"></div>
+                <div class="w-7 h-7 rounded-full bg-white border-2 border-gray-300 cursor-pointer shadow-md hover:scale-110 transition" onclick="setDrawColor('#ffffff')"></div>
+                
+                <div class="w-full h-px bg-white/20 my-1"></div>
+                
+                <div class="flex flex-col items-center w-full my-2">
+                    <i class="fas fa-circle text-white text-[8px] mb-1"></i>
+                    <input type="range" id="brush-size-slider" min="2" max="30" value="5" class="w-16 accent-blue-500 transform -rotate-90 my-6" oninput="setBrushSize(this.value)">
+                </div>
+                
+                <div class="w-7 h-7 rounded-full bg-gray-200 border-2 border-white cursor-pointer shadow-md flex items-center justify-center text-gray-700 hover:scale-110 transition mt-1" onclick="setEraser()" title="Eraser"><i class="fas fa-eraser text-[10px]"></i></div>
+
+                <div class="w-full h-px bg-white/20 my-1"></div>
+                
+                <button class="text-white text-[10px] font-black tracking-widest uppercase bg-black/60 px-2 py-2 rounded-xl shadow-md border border-white/20 active:scale-90 transition mt-1" onclick="clearDraw()"><i class="fas fa-undo"></i></button>
+                <button class="text-white text-[10px] font-black tracking-widest uppercase bg-green-500 px-2 py-2 rounded-xl shadow-[0_0_10px_rgba(34,197,94,0.5)] border border-green-400 active:scale-90 transition mt-2" onclick="applyDraw()"><i class="fas fa-check"></i></button>
+            </div>
+            
+             <div class="absolute bottom-10 left-1/2 -translate-x-1/2 hidden bg-black/60 backdrop-blur-md px-6 py-3 rounded-full items-center gap-4 z-[60] border border-white/20" style="display: none !important;">
+                <span class="text-white text-xs font-bold whitespace-nowrap">Allow Receiver to Save</span>
+                <label class="switch m-0" style="transform: scale(0.8);">
+                    <input type="checkbox" id="allow-save-toggle">
+                    <span class="slider-toggle"></span>
+                </label>
+             </div>
+
+             <div id="ai-result-badge" class="absolute bottom-[100px] left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-xl border border-cyan-500/50 text-cyan-400 px-6 py-3 rounded-2xl font-mono text-[10px] hidden flex-col items-center z-[40] shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+                 <span class="font-black tracking-widest uppercase mb-1.5 flex items-center gap-1.5"><i class="fas fa-robot"></i> AI Analysis Complete</span>
+                 <span class="text-white bg-white/10 px-3 py-1 rounded-full border border-white/10 mb-1.5" id="ai-tags-text">Quality Content</span>
+                 <span class="text-green-400 font-black text-sm drop-shadow-md">+₹<span id="ai-bonus-val">0</span> Bonus</span>
+             </div>
+        </div>
+
+        <div class="preview-bottom-tools absolute bottom-0 left-0 right-0 p-6 pb-8 z-[45]">
+            <div class="flex gap-4 overflow-x-auto pb-4 mb-4 scrollbar-hide hidden items-center" id="filter-bar-preview"></div>
+            
+            <div class="flex items-center justify-between w-full">
+                <div class="hidden items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-xs font-bold cursor-pointer" onclick="uploadCurrentToCloud()" style="display: none !important;">
+                    <i class="fas fa-cloud-upload"></i> Cloud
+                </div>
+                
+                <button id="btn-open-send" onclick="openSendSelection()" class="bg-white ml-auto text-black px-8 py-4 rounded-full font-black text-sm tracking-widest uppercase shadow-[0_4px_15px_rgba(255,255,255,0.3)] flex items-center gap-2 active:scale-95 transition hover:bg-gray-100 border border-transparent">
+                    Next <i class="fas fa-chevron-right ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Selection Modal -->
+    <div id="send-selection-modal" class="fixed inset-0 z-[5100] bg-black/70 backdrop-blur-md hidden flex items-end sm:items-center justify-center transition-opacity">
+        <div class="bg-white w-full sm:w-[400px] rounded-t-[2.5rem] sm:rounded-[2.5rem] p-6 pb-8 shadow-[0_-10px_40px_rgba(0,0,0,0.2)] sm:shadow-2xl">
+            <div class="flex justify-between items-center mb-5 border-b border-gray-100 pb-4">
+                <h3 class="text-xl font-black text-gray-800 tracking-tight">Send To...</h3>
+                <button class="text-gray-400 p-2 bg-gray-50 rounded-full active:scale-90 transition hover:bg-gray-100" onclick="closeSendSelection()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="max-h-64 overflow-y-auto space-y-2.5 mb-5 pr-1" id="recipient-list"></div>
+            <div class="bg-blue-50/50 p-4 rounded-2xl flex justify-between items-center mb-5 border border-blue-100" id="est-earn-container">
+                <div>
+                    <span class="text-[10px] text-gray-500 font-black uppercase tracking-widest block mb-0.5">Future Earnings</span>
+                    <span class="text-xs text-blue-600 font-bold">Estimated Value</span>
+                </div>
+                <span class="text-green-600 font-black text-2xl drop-shadow-sm">₹<span id="est-earn">0.00</span></span>
+            </div>
+            <button id="btn-confirm-send" onclick="confirmSend()" class="w-full bg-gradient-to-r from-green-400 to-green-600 text-white py-4 rounded-2xl font-black text-sm tracking-widest uppercase shadow-[0_4px_15px_rgba(34,197,94,0.3)] active:scale-95 transition hover:shadow-lg">
+                Send Now 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 glass h-[56px] flex items-center justify-between px-6 z-[1000] border-t border-white/50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] pb-0">
+        <button onclick="showScreen('chats')" class="nav-item text-gray-400 flex flex-col items-center w-12 relative transition-colors active:scale-90">
+            <i class="fas fa-comment-dots text-xl mb-0.5"></i>
+            <div id="nav-chat-badge" class="hidden absolute top-0 right-2 w-3 h-3 bg-red-500 rounded-full border-2 border-white shadow-sm"></div>
+        </button>
+        <button onclick="showScreen('plans')" class="nav-item text-gray-400 flex flex-col items-center w-12 transition-colors active:scale-90">
+            <i class="fas fa-gem text-xl mb-0.5"></i>
+        </button>
+        <button onclick="showScreen('camera')" class="nav-camera-btn">
+            <i class="fas fa-camera text-white text-xl"></i>
+        </button>
+        <button onclick="showScreen('wallet')" class="nav-item text-gray-400 flex flex-col items-center w-12 transition-colors active:scale-90">
+            <i class="fas fa-wallet text-xl mb-0.5"></i>
+        </button>
+        <button onclick="showScreen('profile')" class="nav-item text-gray-400 flex flex-col items-center w-12 transition-colors active:scale-90">
+            <div id="nav-profile-icon-container" class="nav-dp-circle mb-1 shadow-sm" style="width: 26px; height: 26px;">
+                <i class="fas fa-user-circle text-2xl"></i>
+            </div>
+        </button>
+    </nav>
+
+    <!-- Deferred SDK Loads -->
+    <script src="firebase-app.js"></script>
+    <script src="firebase-auth.js"></script>
+    <script src="firebase-database.js"></script>
+    <script src="firebase-storage.js"></script>
+    <script src="cropper.min.js" defer=""></script>
+
+    
+
+<script src="script.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Rock Paper Scissors Game Modal -->
+    <div id="rps-modal" class="fixed inset-0 z-[8000] bg-black/80 backdrop-blur-xl hidden flex-col items-center justify-center p-6 transition-all">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-6 shadow-2xl relative text-center">
+            <i class="fas fa-times absolute top-6 right-6 text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full active:scale-90 transition" onclick="closeRPSModal()"></i>
+            
+            <div id="rps-invite-view" class="pt-4">
+                <div class="w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center text-2xl mb-4 mx-auto shadow-inner animate-bounce"><i class="fas fa-hand-fist"></i></div>
+                <h3 class="text-xl font-black mb-2">Rock Paper Scissors</h3>
+                <p id="rps-status-text" class="text-xs text-gray-500 mb-6">Challenging friend to a quick match...</p>
+                <button onclick="closeRPSModal()" class="w-full py-4 bg-gray-100 text-gray-500 rounded-2xl font-black text-[10px] uppercase tracking-widest active:scale-95">Cancel Challenge</button>
+            </div>
+
+            <div id="rps-game-view" class="hidden">
+                <div class="flex justify-between items-center mb-8 pt-4">
+                    <div class="flex flex-col items-center gap-1.5">
+                        <div id="rps-p1-img" class="w-14 h-14 rounded-full border-4 border-blue-500 shadow-md overflow-hidden"><img src="" class="w-full h-full object-cover"></div>
+                        <span class="text-[9px] font-black text-blue-500 uppercase">YOU</span>
+                    </div>
+                    <span class="text-lg font-black text-gray-300 italic tracking-widest">VS</span>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <div id="rps-p2-img" class="w-14 h-14 rounded-full border-4 border-gray-100 shadow-sm overflow-hidden"><img src="" class="w-full h-full object-cover"></div>
+                        <span id="rps-opp-name" class="text-[9px] font-black text-gray-400 uppercase">OPPONENT</span>
+                    </div>
+                </div>
+
+                <div id="rps-choices" class="flex justify-center gap-4 mb-8">
+                    <button onclick="handleRPSMove('rock')" class="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center text-3xl hover:bg-blue-50 active:scale-90 transition border border-gray-100 shadow-sm">✊</button>
+                    <button onclick="handleRPSMove('paper')" class="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center text-3xl hover:bg-blue-50 active:scale-90 transition border border-gray-100 shadow-sm">✋</button>
+                    <button onclick="handleRPSMove('scissors')" class="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center text-3xl hover:bg-blue-50 active:scale-90 transition border border-gray-100 shadow-sm">✌️</button>
+                </div>
+
+                <div id="rps-result-view" class="hidden">
+                    <p id="rps-result-text" class="text-xl font-black text-gray-800 mb-6">You Won! 🎉</p>
+                    <div class="flex justify-center gap-12 text-5xl mb-8">
+                        <div class="flex flex-col items-center"><span id="rps-my-choice-disp">-</span><p class="text-[8px] uppercase mt-2 font-black text-blue-500">YOU</p></div>
+                        <div class="flex flex-col items-center"><span id="rps-opp-choice-disp">-</span><p class="text-[8px] uppercase mt-2 font-black text-gray-400">THEM</p></div>
+                    </div>
+                    <button onclick="resetRPS()" class="w-full py-4 bg-blue-500 text-white rounded-2xl font-black text-xs uppercase tracking-widest active:scale-95 shadow-lg mb-4">Play Again 🔄</button>
+                </div>
+
+                <div id="rps-turn-indicator" class="text-[10px] font-black text-blue-500 uppercase tracking-[2px] bg-blue-50 py-3 rounded-full mb-2">Syncing Moves...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bingo Game Modal -->
+    <div id="bingo-modal" class="fixed inset-0 z-[8100] bg-black/80 backdrop-blur-xl hidden flex-col items-center justify-center p-4 transition-all">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] p-5 shadow-2xl relative">
+            <i class="fas fa-times absolute top-6 right-6 text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full active:scale-90 transition" onclick="closeBingoModal()"></i>
+            
+            <div id="bingo-invite-view" class="pt-4 text-center">
+                <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-3xl mb-4 mx-auto shadow-inner animate-bounce"><i class="fas fa-dice"></i></div>
+                <h3 class="text-xl font-black mb-2 uppercase">Bingo 1-25</h3>
+                <p id="bingo-status-text" class="text-xs text-gray-500 mb-6">Waiting for opponent to accept the challenge...</p>
+                <button onclick="closeBingoModal()" class="w-full py-4 bg-gray-100 text-gray-500 rounded-2xl font-black text-[10px] uppercase tracking-widest">Cancel</button>
+            </div>
+
+            <div id="bingo-game-view" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-2">
+                        <img id="bingo-opp-img" src="" class="w-8 h-8 rounded-full border-2 border-gray-100">
+                        <span id="bingo-opp-name" class="text-[10px] font-black text-gray-600">OPPONENT</span>
+                    </div>
+                    <div class="flex gap-1" id="bingo-win-dots">
+                        <span class="w-4 h-4 rounded bg-gray-100 flex items-center justify-center text-[8px] font-black">B</span>
+                        <span class="w-4 h-4 rounded bg-gray-100 flex items-center justify-center text-[8px] font-black">I</span>
+                        <span class="w-4 h-4 rounded bg-gray-100 flex items-center justify-center text-[8px] font-black">N</span>
+                        <span class="w-4 h-4 rounded bg-gray-100 flex items-center justify-center text-[8px] font-black">G</span>
+                        <span class="w-4 h-4 rounded bg-gray-100 flex items-center justify-center text-[8px] font-black">O</span>
+                    </div>
+                </div>
+
+                <div id="bingo-grid" class="grid grid-cols-5 gap-1.5 bg-gray-50 p-2 rounded-3xl mb-4 shadow-inner border border-gray-100">
+                    <!-- 25 Cells -->
+                </div>
+
+                <div id="bingo-turn-indicator" class="text-center text-[10px] font-black text-purple-600 uppercase tracking-widest bg-purple-50 py-2.5 rounded-full mb-3">Syncing...</div>
+                
+                <!-- Game Reactions -->
+                <div class="flex justify-center gap-4 py-2 border-t border-gray-50 mt-2">
+                    <span onclick="sendGameEmoji('😂')" class="cursor-pointer text-xl hover:scale-125 transition">😂</span>
+                    <span onclick="sendGameEmoji('🔥')" class="cursor-pointer text-xl hover:scale-125 transition">🔥</span>
+                    <span onclick="sendGameEmoji('😡')" class="cursor-pointer text-xl hover:scale-125 transition">😡</span>
+                    <span onclick="sendGameEmoji('😎')" class="cursor-pointer text-xl hover:scale-125 transition">😎</span>
+                    <span onclick="sendGameEmoji('🥺')" class="cursor-pointer text-xl hover:scale-125 transition">🥺</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tic Tac Toe Game Modal -->
+    <div id="game-modal" class="fixed inset-0 z-[8000] bg-black/80 backdrop-blur-xl hidden flex-col items-center justify-center p-6 transition-all duration-300">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-6 shadow-2xl relative overflow-hidden flex flex-col items-center text-center" id="game-box">
+            <div class="absolute top-4 right-4 flex gap-2">
+                <button onclick="toggleGameHistory()" class="text-blue-400 p-2 bg-blue-50 rounded-full active:scale-90 transition">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+                <button onclick="closeGameModal()" class="text-gray-400 p-2 bg-gray-50 rounded-full active:scale-90 transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="game-invite-view" class="w-full pt-4">
+                <div class="w-20 h-20 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-4xl mb-4 mx-auto animate-bounce shadow-inner">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3 class="text-2xl font-black text-gray-800 mb-2">Tic-Tac-Toe</h3>
+                <p id="game-status-text" class="text-sm font-bold text-gray-500 mb-6 leading-relaxed px-4">Waiting for opponent to accept the challenge...</p>
+                <div id="game-invite-actions" class="flex gap-3 w-full">
+                    <button onclick="closeGameModal()" class="w-full py-4 bg-gray-100 text-gray-600 rounded-2xl font-black uppercase tracking-widest text-[10px] active:scale-95 transition">Withdraw Challenge</button>
+                </div>
+            </div>
+
+            <div id="game-board-view" class="hidden w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-6 px-2 pt-2">
+                    <div class="flex flex-col items-center gap-1.5">
+                        <div id="p1-img-game" class="w-14 h-14 rounded-full border-4 border-blue-500 shadow-lg"><img src="" class="w-full h-full rounded-full object-cover"></div>
+                        <span class="text-[9px] font-black text-blue-500 uppercase tracking-widest">Creator (X)</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-xs font-black text-gray-300 tracking-[3px] mb-1">VERSUS</span>
+                        <div class="h-0.5 w-10 bg-gray-100"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <div id="p2-img-game" class="w-14 h-14 rounded-full border-4 border-gray-100 shadow-md"><img src="" class="w-full h-full rounded-full object-cover"></div>
+                        <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest" id="opponent-label-game">Enemy (O)</span>
+                    </div>
+                </div>
+
+                <div id="game-grid" class="grid grid-cols-3 gap-3 bg-gray-50 p-4 rounded-[2.2rem] shadow-inner mb-6 w-full max-w-[280px] aspect-square border border-gray-100">
+                    <div data-index="0" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(0)"></div>
+                    <div data-index="1" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(1)"></div>
+                    <div data-index="2" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(2)"></div>
+                    <div data-index="3" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(3)"></div>
+                    <div data-index="4" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(4)"></div>
+                    <div data-index="5" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(5)"></div>
+                    <div data-index="6" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(6)"></div>
+                    <div data-index="7" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(7)"></div>
+                    <div data-index="8" class="game-cell h-full flex items-center justify-center" onclick="handleGameMove(8)"></div>
+                </div>
+
+                <div id="game-turn-indicator" class="px-8 py-3 bg-blue-50 text-blue-600 rounded-full font-black text-[10px] uppercase tracking-[2px] shadow-sm mb-2">Syncing Board...</div>
+                <div id="game-timer-circle" class="text-[14px] font-mono font-black text-red-500 mb-4 animate-pulse">15s</div>
+            </div>
+
+            <!-- Game History View -->
+            <div id="game-history-view" class="hidden w-full flex flex-col items-center pt-10 pb-4">
+                <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest mb-4">Match History</h4>
+                <div id="game-history-list" class="w-full space-y-2 max-h-60 overflow-y-auto px-2">
+                    <!-- Results here -->
+                </div>
+                <button onclick="toggleGameHistory()" class="mt-6 text-[10px] font-black text-blue-500 uppercase tracking-widest">Back to Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rapid Fire Bot Modal -->
+    <div id="rapid-fire-modal" class="fixed inset-0 z-[8200] bg-black/80 backdrop-blur-xl hidden flex-col items-center justify-center p-4 transition-all">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-6 shadow-2xl relative text-center overflow-hidden">
+            <i class="fas fa-times absolute top-6 right-6 text-gray-400 cursor-pointer p-2 bg-gray-50 rounded-full active:scale-90 transition" onclick="closeRapidFire()"></i>
+            
+            <div id="rf-intro-view" class="pt-4">
+                <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-3xl mb-4 mx-auto shadow-inner animate-pulse"><i class="fas fa-bolt"></i></div>
+                <h3 class="text-2xl font-black mb-2 uppercase">Rapid Fire</h3>
+                <p id="rf-intro-text" class="text-xs text-gray-500 mb-6 font-bold leading-relaxed px-4">Answer 10 fast questions! You only have 3 seconds for each. Are you fast enough?</p>
+                <button id="btn-rf-start" onclick="startRapidFire()" class="w-full py-4 bg-red-500 text-white rounded-2xl font-black text-sm uppercase tracking-widest active:scale-95 shadow-lg">Start Challenge! 🔥</button>
+            </div>
+
+            <div id="rf-create-view" class="hidden pt-4">
+                <h3 class="text-xl font-black mb-1 uppercase">Create Rapid Fire</h3>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-4">Craft 10 fast questions for your friend</p>
+                <div id="rf-create-container" class="space-y-4 max-h-[50vh] overflow-y-auto px-1 pb-4 mb-4">
+                    <!-- Inputs generated via JS -->
+                </div>
+                <button onclick="submitRFChallenge()" class="w-full py-4 bg-red-500 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-lg active:scale-95">Send Challenge 🚀</button>
+            </div>
+
+            <div id="rf-view-answers" class="hidden pt-4">
+                <h3 class="text-xl font-black mb-1">Results View</h3>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-4">What your friend answered</p>
+                <div id="rf-answers-list" class="space-y-2 text-left max-h-[50vh] overflow-y-auto px-1"></div>
+                <button onclick="closeRapidFire()" class="w-full mt-6 py-4 bg-gray-100 text-gray-700 rounded-2xl font-black text-xs uppercase tracking-widest">Close</button>
+            </div>
+
+            <div id="rf-game-view" class="hidden">
+                <div class="w-full bg-gray-100 h-1.5 rounded-full mb-6 overflow-hidden">
+                    <div id="rf-timer-bar" class="h-full bg-red-500 transition-all duration-100" style="width: 100%"></div>
+                </div>
+                <div class="mb-8">
+                    <span id="rf-q-count" class="text-[10px] font-black text-red-500 uppercase tracking-widest mb-1 block">Question 1/10</span>
+                    <h2 id="rf-question" class="text-xl font-black text-gray-800 leading-tight min-h-[50px] flex items-center justify-center">Loading...</h2>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                    <button id="rf-opt-1" onclick="handleRFAnswer(0)" class="w-full py-4 bg-gray-50 border border-gray-100 rounded-2xl font-bold text-gray-700 hover:bg-red-50 hover:border-red-200 transition active:scale-95">Option 1</button>
+                    <button id="rf-opt-2" onclick="handleRFAnswer(1)" class="w-full py-4 bg-gray-50 border border-gray-100 rounded-2xl font-bold text-gray-700 hover:bg-red-50 hover:border-red-200 transition active:scale-95">Option 2</button>
+                </div>
+            </div>
+
+            <div id="rf-result-view" class="hidden pt-4">
+                <div class="text-5xl mb-4">🏆</div>
+                <h3 class="text-xl font-black mb-1">Fire Master!</h3>
+                <p class="text-gray-500 text-xs font-bold mb-6">You answered all questions like a lightning bolt.</p>
+                <div class="bg-gray-50 p-4 rounded-2xl mb-6 border border-gray-100">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Time Taken</p>
+                    <p id="rf-result-time" class="text-2xl font-black text-red-500">0s</p>
+                </div>
+                <button onclick="shareRFResult()" class="w-full py-4 bg-green-500 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-lg active:scale-95">Share Result in Chat</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="cropper.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then(registration => {
+        console.log('ServiceWorker registration successful');
+      }).catch(err => {
+        console.log('ServiceWorker registration failed: ', err);
+      });
+    });
+  }
+</script>
+
+</body></html>
